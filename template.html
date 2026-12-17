@@ -366,6 +366,9 @@ footer.ft{background:linear-gradient(180deg,#0a2a5e,#071d42)!important;color:#c9
 .aistat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#e1e6ed;border:1px solid #e1e6ed;margin:18px 0 8px}.aistat div{background:linear-gradient(180deg,#fff,#f4f7fb);padding:14px 10px;text-align:center}.aistat b{display:block;font-size:32px;color:#1452a8;font-variant-numeric:tabular-nums;line-height:1.1}.aistat span{font-size:13px;color:#43536a}
 .aisw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:8px}.aic{display:block;background:#fff;border:1px solid #e1e6ed;border-top:4px solid #1452a8;padding:16px;color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s}.aic:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(10,42,94,.12)}.aic i{font-style:normal;font-size:28px}.aic b{display:block;font-size:18px;color:#0a2a5e;margin:6px 0}.aic p{margin:0 0 8px;font-size:14px;color:#43536a;line-height:1.6}.aic em{font-style:normal;color:#c8102e;font-weight:700;font-size:14px}
 @media(max-width:640px){.aistat{grid-template-columns:repeat(2,minmax(0,1fr))}.aisw{grid-template-columns:1fr}}
+/* 12/17 李導：紅底跑馬燈改漸層 */
+.tick{background:linear-gradient(90deg,#7a0a12 0%,#c8102e 22%,#e8343f 50%,#c8102e 78%,#0a2a5e 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(0,0,0,.18),0 2px 8px rgba(10,42,94,.25)}
+.tick .tw{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 50%,rgba(0,0,0,.10))}
 </style>
 </head>
 <body>
@@ -791,7 +794,7 @@ function buildHome(){const H=$('#home');if(!H)return;
  H.onclick=e=>{if(e.target.closest('.cnav,.cdots'))return;const c=e.target.closest('[data-aid]');if(c)openArticle(c.dataset.aid)};
  const CR=$('#hcar');if(CR&&CR.querySelectorAll('.cslide').length>1){const S=[...CR.querySelectorAll('.cslide')],D=[...CR.querySelectorAll('.cdots span')];let k=0,tm;
   const go=n=>{k=(n+S.length)%S.length;S.forEach((s,j)=>s.classList.toggle('on',j===k));D.forEach((d,j)=>d.classList.toggle('on',j===k))};
-  const auto=()=>{clearInterval(tm);tm=setInterval(()=>go(k+1),6000)};
+  const auto=()=>{clearInterval(tm);tm=setInterval(()=>go(k+1),5000)};
   CR.querySelector('.cp').onclick=()=>{go(k-1);auto()};CR.querySelector('.cn').onclick=()=>{go(k+1);auto()};
   D.forEach((d,j)=>d.onclick=()=>{go(j);auto()});
   let x0=null;CR.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
