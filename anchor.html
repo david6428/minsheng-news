@@ -107,20 +107,25 @@ function show(i){
  document.querySelectorAll('#dots b').forEach((d,k)=>d.classList.toggle('on',k===idx));
  lines=splitLines(n);li=0;playLine();
 }
+let talk=null,wd=null,gen=0;
+function talkOn(){clearInterval(talk);talk=setInterval(()=>setMouth(0.2+Math.random()*0.8),120)}
+function talkOff(){clearInterval(talk);talk=null;setMouth(0.15)}
+function silentLine(t){talkOn();timer=setTimeout(()=>{talkOff();li++;playLine()},Math.max(2600,t.length*210))}
+function voiceFailed(){speaking=false;speechSynthesis.cancel();$('snd').textContent='▶ 開聲音聽主播播報';$('vnote').textContent='這台裝置的中文語音沒有出聲，主播先用字幕播報。可換 Chrome、Edge 或手機再試。'}
 function playLine(){
- clearTimeout(timer);
- if(li>=lines.length){timer=setTimeout(()=>show(idx+1),900);return}
+ clearTimeout(timer);clearTimeout(wd);const my=++gen;
+ if(li>=lines.length){talkOff();timer=setTimeout(()=>show(idx+1),900);return}
  const t=lines[li];$('cap').textContent=t;
- if(speaking&&voice){
-  const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=1.02;
-  let anim=null,got=false;
-  u.onstart=()=>{anim=setInterval(()=>{if(!got)setMouth(0.25+Math.random()*0.75)},110)};
-  u.onboundary=()=>{got=true;setMouth(0.9);setTimeout(()=>setMouth(0.35),90)};
-  u.onend=u.onerror=()=>{clearInterval(anim);setMouth(0.15);li++;timer=setTimeout(playLine,250)};
-  speechSynthesis.speak(u);
- }else{
-  setMouth(0.15);timer=setTimeout(()=>{li++;playLine()},Math.max(2600,t.length*210));
- }
+ if(!(speaking&&voice)){silentLine(t);return}
+ const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=1.02;
+ let started=false,useB=false;
+ const next=()=>{if(my!==gen)return;gen++;clearTimeout(wd);talkOff();li++;timer=setTimeout(playLine,250)};
+ u.onstart=()=>{if(my!==gen)return;started=true;talkOn();clearTimeout(wd);wd=setTimeout(next,4000+t.length*450)};
+ u.onboundary=()=>{if(my!==gen)return;if(!useB){useB=true;clearInterval(talk)}setMouth(0.95);setTimeout(()=>setMouth(0.35),100);setTimeout(()=>setMouth(0.7),180)};
+ u.onend=u.onerror=next;
+ /* 看門狗：裝置語音 2.5 秒沒出聲就改字幕，畫面不卡住 */
+ wd=setTimeout(()=>{if(my!==gen||started)return;gen++;voiceFailed();silentLine(t)},2500);
+ speechSynthesis.speak(u);
 }
 function pickVoice(){
  const vs=speechSynthesis.getVoices();
@@ -128,16 +133,16 @@ function pickVoice(){
 }
 $('snd').onclick=()=>{
  if(!('speechSynthesis' in window)){$('vnote').textContent='這個瀏覽器不支援朗讀，請改用 Chrome、Edge 或手機內建瀏覽器。';return}
- if(speaking){speaking=false;speechSynthesis.cancel();$('snd').textContent='▶ 開聲音聽主播播報';setMouth(0.15);return}
+ if(speaking){speaking=false;clearTimeout(timer);clearTimeout(wd);gen++;talkOff();speechSynthesis.cancel();$('snd').textContent='▶ 開聲音聽主播播報';playLine();return}
  voice=pickVoice();
  if(!voice){$('vnote').textContent='這台裝置沒有中文語音，主播先用字幕播報。手機與 Windows、Mac 電腦大多內建中文語音。';return}
- speaking=true;$('snd').textContent='❚❚ 關聲音';speechSynthesis.cancel();li=0;playLine();
+ speaking=true;$('snd').textContent='❚❚ 關聲音';clearTimeout(timer);speechSynthesis.cancel();li=0;playLine();
 };
 if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{if(speaking&&!voice)voice=pickVoice()};
-$('nxt').onclick=()=>{speechSynthesis&&speechSynthesis.cancel();show(idx+1)};
+$('nxt').onclick=()=>{gen++;speechSynthesis&&speechSynthesis.cancel();show(idx+1)};
 setInterval(()=>{const l=$('lids');l.classList.remove('blink');void l.getBoundingClientRect();l.classList.add('blink')},3800);
 $('dots').innerHTML=items.map((_,k)=>'<b title="第'+(k+1)+'則"></b>').join('');
-document.querySelectorAll('#dots b').forEach((d,k)=>d.onclick=()=>{speechSynthesis&&speechSynthesis.cancel();show(k)});
+document.querySelectorAll('#dots b').forEach((d,k)=>d.onclick=()=>{gen++;speechSynthesis&&speechSynthesis.cancel();show(k)});
 $('src').innerHTML='<b>本段播報內容與來源</b><br>'+items.map(n=>n.title+'｜來源：'+(Array.isArray(n.src)?n.src.map(s=>s[0]||s).join('、'):n.src)).join('<br>');
 show(0);
 </script>
