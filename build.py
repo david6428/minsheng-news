@@ -20,6 +20,7 @@ withimg=[i for i in cur if i.get('img') and not i.get('vid')]
 if len(withimg)<30:err.append(f'首頁有圖新聞只有 {len(withimg)} 則，至少要 30')
 for r in ['北部','中部','南部','東部','離島']:
     if not any(i['tag']==r+'頭條' for i in withimg):err.append(f'少了{r}頭條')
+if 'id="hcar"' not in open(os.path.join(D,'template.html'),encoding='utf8').read():err.append('首頁頭條輪播不見了（規則：頭條永遠多則輪播）')
 titles=[i['title'] for i in cur+arc]
 dup=set(t for t in titles if titles.count(t)>1)
 if dup:err.append('標題重複：'+'、'.join(list(dup)[:5]))
