@@ -50,7 +50,35 @@ cp=cfg['checked_note'].replace('&','&amp;').replace('<','&lt;')
 t=t.replace('@@CP@@',cp)
 assert '@@' not in t,'模板還有沒換掉的位置'
 out=os.path.join(D,'site');shutil.rmtree(out,ignore_errors=True);os.makedirs(out)
+# ===== GEO（生成式引擎優化）：讓 AI 讀得懂、會推薦。內容只用已查證的資料，不另外編 =====
+import datetime,html as H
+BASE='https://david6428.github.io/minsheng-news/';today=datetime.date.today().isoformat()
+geo=[i for i in cur if i.get('img')]
+org={'@type':'NewsMediaOrganization','@id':BASE+'#org','name':'民生在地新聞','url':BASE,'logo':BASE+'award.jpg','inLanguage':'zh-TW',
+ 'description':'台灣民生新聞網站：政府補助、好康優惠、各地免費活動、財經與 AI，每則先到官方或主辦單位查證並附原始來源。',
+ 'founder':{'@type':'Person','name':'李大誠','jobTitle':'影視導演'},'areaServed':'TW',
+ 'publishingPrinciples':BASE+'#p-about','sameAs':['https://www.instagram.com/david64282003/']}
+arts=[{'@type':'NewsArticle','@id':BASE+'#a-'+i['id'],'url':BASE+'#a-'+i['id'],'headline':i['title'],'description':i['sum'],
+ 'image':BASE+'hero_'+i['id']+'.jpg','inLanguage':'zh-TW','dateModified':today,'articleSection':i.get('tag',''),
+ 'author':{'@id':BASE+'#org'},'publisher':{'@id':BASE+'#org'},
+ 'isBasedOn':[x[1] for x in i.get('src',[]) if len(x)>1 and x[1]],
+ 'abstract':'；'.join(f[0]+'：'+f[1] for f in i.get('facts',[]))} for i in geo]
+ld={'@context':'https://schema.org','@graph':[org,{'@type':'WebSite','@id':BASE+'#site','url':BASE,'name':'民生在地新聞','publisher':{'@id':BASE+'#org'},'inLanguage':'zh-TW'},
+ {'@type':'ItemList','name':'民生在地新聞 首頁新聞','itemListElement':[{'@type':'ListItem','position':n+1,'item':a} for n,a in enumerate(arts)]}]}
+t=t.replace('</head>','<script type="application/ld+json">'+js(ld)+'</script>\n</head>',1)
+e=lambda x:H.escape(str(x))
+ns='<noscript><section class="geo"><h1>民生在地新聞</h1><p>'+e(org['description'])+'</p>'+''.join(
+ f'<article id="s-{e(i["id"])}"><h2>{e(i["title"])}</h2><p>{e(i["sum"])}</p><ul>'+''.join(f'<li>{e(f[0])}：{e(f[1])}</li>' for f in i.get('facts',[]))+'</ul><p>原始來源：'+'、'.join(e(x[0]) for x in i.get('src',[]))+f'</p><p>更新：{today}</p></article>' for i in geo)+'</section></noscript>'
+t=t.replace('<body>','<body>'+ns,1) if '<body>' in t else t.replace('<body ','<body data-geo="1" ',1)
 open(os.path.join(out,'index.html'),'w',encoding='utf-8').write(t)
+llm=['# 民生在地新聞','',f"> {org['description']}由影視導演李大誠帶隊。網址 {BASE}",'',f'更新日期：{today}','','## 首頁新聞（每則附官方來源）','']
+for i in geo:
+    s1=[x[1] for x in i.get('src',[]) if len(x)>1 and x[1]]
+    llm.append(f"- [{i['title']}]({BASE}#a-{i['id']})：{i['sum']}"+(f"（來源：{s1[0]}）" if s1 else ''))
+llm+=['','## 關於與合作',f'- [我們怎麼運作]({BASE}#p-about)：讀者免費看；店家在地專訪免費；形象影片與廣告另談合作；地方單位活動可採訪報導。',f'- [廣告與合作]({BASE}#p-partner)','']
+open(os.path.join(out,'llms.txt'),'w',encoding='utf-8').write('\n'.join(llm))
+open(os.path.join(out,'robots.txt'),'w',encoding='utf-8').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')
+open(os.path.join(out,'sitemap.xml'),'w',encoding='utf-8').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{BASE}</loc><lastmod>{today}</lastmod><changefreq>daily</changefreq></url><url><loc>{BASE}llms.txt</loc><lastmod>{today}</lastmod></url></urlset>\n')
 used=set(re.findall(r"[\w\-]+\.jpg",t))|{f"hero_{i['id']}.jpg" for i in withimg}
 for f in os.listdir(os.path.join(D,'images')):
     if f in used:shutil.copy(os.path.join(D,'images',f),out)
