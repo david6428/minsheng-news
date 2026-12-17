@@ -317,6 +317,48 @@ body.dark .mbn{background:#1d2025;color:#eceef2}body.dark .hbox{background:#1b1e
 @media(max-width:640px){.mh .lg{font-size:30px}.hg3{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.hg4{gap:20px 14px}.ht,.hg4 .ht{font-size:15.5px}.hlead .ht{font-size:23px}.hfocus .hcard{grid-template-columns:120px minmax(0,1fr)}.tick .kx,.tick .tw div{font-size:16px}.tick .kx{padding:9px 24px 9px 14px}.ub .srch input{width:96px}nav a{font-size:15.5px;padding:12px 11px 10px}}
 .hworks{grid-template-columns:repeat(3,minmax(0,1fr))}.hcta{aspect-ratio:auto}@media(max-width:640px){.hworks{grid-template-columns:repeat(2,minmax(0,1fr))}.hworks .hcta{grid-column:1/-1}}
 .hwk{display:block;text-decoration:none;color:inherit}.hcta{background:#0f2a4a;color:#fff;display:flex;align-items:center;justify-content:center;min-height:180px;border-radius:10px}.hctain{padding:18px;text-align:center}.hctain b{display:block;font-size:20px;margin-bottom:8px}.hctain span{display:block;opacity:.85;margin-bottom:12px}.hctain em{font-style:normal;background:#d62b25;color:#fff;padding:6px 14px;border-radius:20px;font-weight:700}
+
+/* ===== 12/17 新聞台風格（李導：不要大塊紅黑、多一點新聞介面元素、電視新聞漸層）預覽 ===== */
+body{--bg:#f3f5f8}
+.ub{background:linear-gradient(90deg,#0a2a5e,#1452a8 60%,#1d6fd6)!important;color:#e6efff}
+.ub a,.ub #today{color:#e6efff}
+.mh{background:#fff!important;border-bottom:1px solid #dde3ea}
+.mh .wrap{padding-top:14px;padding-bottom:14px}
+.mh .lg{color:#0a2a5e!important;border-left:8px solid #d62b25}
+.mh .lg small{color:#5a6877!important}
+.mbn{background:linear-gradient(180deg,#ffffff,#f1f5fb);border:1px solid #cfd9e6;box-shadow:0 1px 3px rgba(10,42,94,.08)}
+.mbn b{color:#0a2a5e}
+header{background:#fff;box-shadow:none;border-bottom:0;position:sticky}
+header:after{content:"";display:block;height:4px;background:linear-gradient(90deg,#0a2a5e,#1452a8 45%,#2f8cff 75%,#d62b25)}
+nav a{color:#16202b}
+nav a.hm,nav a:hover{color:#1452a8;border-bottom-color:#1452a8}
+.tick{background:linear-gradient(180deg,#ef3b32 0%,#d0201a 48%,#b3140f 52%,#c81d17 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 6px rgba(0,0,0,.15)}
+.tick .kx{background:linear-gradient(180deg,#ffe27a,#ffc21a 55%,#f2a900)!important;color:#7a1408!important;font-size:19px;padding:9px 30px 9px 22px}
+.tick .tw div{font-size:19px;padding:9px 0}
+#home{padding-top:16px}
+.hh{background:linear-gradient(90deg,#0a2a5e 0%,#1452a8 55%,#2f7fe0 100%);color:#fff!important;font-size:18px;padding:8px 14px 8px 16px;border-bottom:0;border-radius:4px 4px 0 0;position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.18);margin-bottom:14px}
+.hh:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:#d62b25;border-radius:4px 0 0 0}
+.hh small{color:#cfe0ff!important}.hh a.more{color:#fff!important;margin-left:auto;background:rgba(255,255,255,.14);padding:1px 10px;border-radius:3px}
+.hlead,.hfocus,.hside>div,.hg3,.hg4{background:#fff;border:1px solid #e1e6ed;border-radius:6px;padding:14px}
+.hside>div{padding:0 0 14px}.hside>div>*:not(.hh){margin-left:14px;margin-right:14px}
+.hfocus{padding:0 0 4px}.hfocus>.hcard{margin:0 14px;width:auto}
+.hlead{padding:0 0 16px}.hlead .hcard>*:not(img){margin-left:16px;margin-right:16px}.hlead img{border-radius:6px 6px 0 0}
+.hg3,.hg4{padding:16px;border-top:0;border-radius:0 0 6px 6px;margin-top:-14px;margin-bottom:30px}
+.htg{color:#fff;background:linear-gradient(180deg,#2f7fe0,#1452a8);border-radius:2px;font-size:12px;padding:1px 8px}
+.hcard:hover .ht{color:#1452a8}
+.hmeta:before{content:"🕘 ";font-size:11px}
+.hgr li em{color:#1452a8;font-weight:700}
+.hbox{background:#f6f9fd}
+.hfree{background:linear-gradient(180deg,#ffe27a,#ffc21a)}
+footer.ft{background:linear-gradient(180deg,#0a2a5e,#071d42)!important;color:#c9d6ea}
+.fcat{display:flex;flex-wrap:wrap;gap:6px 22px;padding:0 0 16px;margin-bottom:16px;border-bottom:1px solid rgba(255,255,255,.15)}
+.fcat b{color:#fff;margin-right:6px}.fcat a{color:#c9d6ea}.fcat a:hover{color:#fff}
+.hcar{position:relative;overflow:hidden}.hcar .cslide{display:none}.hcar .cslide.on{display:block;animation:cfade .5s}
+@keyframes cfade{from{opacity:.3}to{opacity:1}}
+.cnav{position:absolute;top:28%;width:42px;height:42px;border-radius:50%;border:0;background:rgba(10,42,94,.55);color:#fff;font-size:28px;line-height:40px;cursor:pointer;z-index:3}
+.cnav:hover{background:rgba(20,82,168,.9)}.cp{left:12px}.cn{right:12px}
+.cdots{display:flex;gap:8px;justify-content:center;padding-top:12px}.cdots span{width:10px;height:10px;border-radius:50%;background:#c9d3de;cursor:pointer}.cdots span.on{background:linear-gradient(180deg,#2f7fe0,#1452a8);width:26px;border-radius:5px}
+.hg3w{grid-template-columns:repeat(3,minmax(0,1fr))}
 </style>
 </head>
 <body>
@@ -375,7 +417,7 @@ body.dark .mbn{background:#1d2025;color:#eceef2}body.dark .hbox{background:#1b1e
 </main>
 <div class="adpop" id="adpop" style="display:none" aria-hidden="true"><button class="px" id="adpx" aria-label="關閉">×</button></div>
 <div class="md" id="md"><div class="bx"><button class="xx" id="mdx" aria-label="關閉">×</button><div id="mdin"></div></div></div>
-<footer class="ft"><div class="wrap"><div class="cols">
+<footer class="ft"><div class="wrap"><nav class="fcat"><b>分類</b><a href="#top">首頁</a><a href="#p-deal">好康</a><a href="#p-ev">活動展演</a><a href="#p-min">民生</a><a href="#p-fin">財經</a><a href="#p-ai">AI</a><a href="#p-grant">補助申請</a><a href="#p-partner">廣告與合作</a><a href="#p-about">關於我們</a></nav><div class="cols">
  <div><b id="ftn">民生在地新聞</b></div>
  <div><b>聯絡我們</b><span id="ftc"></span></div></div>
  <div class="cp">@@CP@@</div></div></footer>
@@ -714,19 +756,27 @@ function buildHome(){const H=$('#home');if(!H)return;
  const ev=take(i=>i.ch==='ev',8),deal=take(i=>i.ch==='deal',4),fin=take(i=>i.ch==='fin'||i.ch==='ai',4),late=take(()=>true,12);
  const L=lead[0];const W=WORKS[0],Hs=HOUSE[0];
  const sec=(t,sm,k,items,cls,x)=>items.length?`<h2 class="hh">${t}<small>${sm}</small>${k&&PG[k]?`<a class="more" href="#p-${k}">更多 ›</a>`:''}</h2><div class="hg4 ${cls||''}">${items.map(i=>card(i,x?x(i):'')).join('')}</div>`:'';
- H.innerHTML=`<div class="hm2"><div class="hlead">${L?`<button class="hcard" data-aid="${L.id}"><img src="hero_${L.id}.jpg" alt=""><span class="htg">${esc(L.tag)}</span><div class="ht">${esc(L.title)}</div><div class="hsum">${esc(L.sum)}</div><div class="hmeta">${esc(src(L))}・${esc(L.date)}　點標題看全文</div></button>`:''}</div>
- <div class="hfocus"><h2 class="hh">各地精選<small>北中南東離島各一則</small></h2>${focus.map(i=>`<button class="hcard" data-aid="${i.id}"><img src="hero_${i.id}.jpg" alt="" loading="lazy"><div><span class="htg">${esc(i.tag)}</span><div class="ht">${esc(i.title)}</div></div></button>`).join('')}</div></div>
- <div class="hm2"><div><div id="nlpslot"></div><h2 class="hh">實用資訊<small>長期用得到，每則附出處</small></h2><div class="hg3">${late.map(i=>card(i)).join('')}</div></div>
+ const SL=[L,...focus].filter(Boolean);
+ H.innerHTML=`<div class="hm2"><div class="hlead hcar" id="hcar"><div class="cs">${SL.map((i,n)=>`<button class="hcard cslide${n?'':' on'}" data-aid="${i.id}"><img src="hero_${i.id}.jpg" alt="" ${n?'loading="lazy"':''}><span class="htg">${esc(i.tag)}</span><div class="ht">${esc(i.title)}</div><div class="hsum">${esc(i.sum)}</div><div class="hmeta">${esc(src(i))}・${esc(i.date)}</div></button>`).join('')}</div>${SL.length>1?`<button class="cnav cp" aria-label="上一則">‹</button><button class="cnav cn" aria-label="下一則">›</button><div class="cdots">${SL.map((i,n)=>`<span data-k="${n}"${n?'':' class="on"'}></span>`).join('')}</div>`:''}</div>
  <div class="hside">${gl.length?`<div class="hgr"><h2 class="hh">政府補助截止</h2><ul>${gl.slice(0,4).map(g=>`<li><span>${esc(g.name.replace(/（.*?）/g,''))}</span><em>${esc(g.end?g.end.slice(5).replace('-','/'):'長期受理')}</em></li>`).join('')}</ul><a class="more" href="#p-grant">看全部補助 ›</a></div>`:''}
   ${Hs?`<div><h2 class="hh">本站服務</h2><a class="hbox" href="${esc(Hs.go)}">${Hs.img?`<img src="${esc(Hs.img)}" alt="">`:''}<b>${esc(Hs.h)}</b><span>${esc(Hs.p)}</span><em>${esc(Hs.cta)}</em>${Hs.cr?`<small>${esc(Hs.cr)}</small>`:''}</a></div>`:''}
 </div></div>
+ <div id="nlpslot"></div><h2 class="hh">實用資訊<small>長期用得到，每則附出處</small></h2><div class="hg3 hg3w">${late.map(i=>card(i)).join('')}</div>
  ${sec('各地景點・展覽','開放時間、門票以官方公告為準','ev',ev,'hev',i=>/免費/.test(i.title+i.sum)?'<span class="hfree">免費</span>':'')}
  ${sec('地方好康・福利','金額、條件寫清楚，以主辦單位公告為準','deal',deal)}
  ${sec('財經・實用工具','不放沒查到的數字','fin',fin)}
  <h2 class="hh">本站作品<small>李大誠導演團隊｜商品影片、形象影片都能合作</small><a class="more" href="https://www.instagram.com/david64282003/" target="_blank" rel="noopener">看更多作品（Instagram）›</a></h2>
  <div class="hg4 hworks">${MYWORKS.map(w=>`<a class="hcard hwk" href="#p-partner"><img src="${esc(w.img)}" alt="" loading="lazy"><span class="htg">本站作品</span><div class="ht">${esc(w.t)}</div><div class="hmeta">${esc(w.m)}</div></a>`).join('')}<a class="hcard hwk hcta" href="#p-partner"><div class="hctain"><b>想拍商品或形象影片？</b><span>從腳本、拍攝到剪接一次完成</span><em>看合作方式 ›</em></div></a></div>`;
  const n=$('#nlp');if(n)$('#nlpslot').replaceWith(n);
- H.onclick=e=>{const c=e.target.closest('[data-aid]');if(c)openArticle(c.dataset.aid)}}
+ H.onclick=e=>{if(e.target.closest('.cnav,.cdots'))return;const c=e.target.closest('[data-aid]');if(c)openArticle(c.dataset.aid)};
+ const CR=$('#hcar');if(CR&&CR.querySelectorAll('.cslide').length>1){const S=[...CR.querySelectorAll('.cslide')],D=[...CR.querySelectorAll('.cdots span')];let k=0,tm;
+  const go=n=>{k=(n+S.length)%S.length;S.forEach((s,j)=>s.classList.toggle('on',j===k));D.forEach((d,j)=>d.classList.toggle('on',j===k))};
+  const auto=()=>{clearInterval(tm);tm=setInterval(()=>go(k+1),6000)};
+  CR.querySelector('.cp').onclick=()=>{go(k-1);auto()};CR.querySelector('.cn').onclick=()=>{go(k+1);auto()};
+  D.forEach((d,j)=>d.onclick=()=>{go(j);auto()});
+  let x0=null;CR.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  CR.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(k+(dx<0?1:-1));auto()}x0=null});
+  auto()}}
 buildHome();
 </script>
 </body>
