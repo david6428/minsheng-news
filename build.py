@@ -54,4 +54,11 @@ used=set(re.findall(r"[\w\-]+\.jpg",t))|{f"hero_{i['id']}.jpg" for i in withimg}
 for f in os.listdir(os.path.join(D,'images')):
     if f in used:shutil.copy(os.path.join(D,'images',f),out)
 open(os.path.join(out,'.nojekyll'),'w').close()
-print(f'完成：首頁 {len(withimg)} 則有圖新聞，舊聞 {len(arc)} 則，照片 {len(os.listdir(out))-2} 張')
+# AI 主播預覽頁（Claude建 2026-12-17）：同一批新聞，照片沿用首頁同一份
+ap=os.path.join(D,'anchor_template.html')
+if os.path.exists(ap):
+    a=open(ap,encoding='utf-8').read().replace('/*@@CURRENT@@*/[]',js(cur))
+    assert '@@' not in a,'主播頁還有沒換掉的位置'
+    open(os.path.join(out,'anchor.html'),'w',encoding='utf-8').write(a)
+
+print(f'完成：首頁 {len(withimg)} 則有圖新聞，舊聞 {len(arc)} 則，照片 {len([f for f in os.listdir(out) if f.endswith('.jpg')])} 張')
