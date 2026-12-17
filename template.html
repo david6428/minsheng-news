@@ -360,6 +360,12 @@ footer.ft{background:linear-gradient(180deg,#0a2a5e,#071d42)!important;color:#c9
 .cdots{display:flex;gap:8px;justify-content:center;padding-top:12px}.cdots span{width:10px;height:10px;border-radius:50%;background:#c9d3de;cursor:pointer}.cdots span.on{background:linear-gradient(180deg,#2f7fe0,#1452a8);width:26px;border-radius:5px}
 .hg3w{grid-template-columns:repeat(3,minmax(0,1fr))}
 .bm{background:#fff;border:1px solid #e1e6ed;border-left:5px solid #1452a8;padding:16px 20px;margin:14px 0 6px}.bm h3{margin:0 0 8px;color:#0a2a5e;font-size:19px}.bm ol{margin:0;padding-left:22px;line-height:1.8}.bm b{color:#0a2a5e}.bmc{margin:10px 0 0;font-weight:700}.bmc a{color:#c8102e}
+.clk{font-variant-numeric:tabular-nums;background:rgba(255,255,255,.15);padding:1px 8px;border-radius:4px;letter-spacing:.5px}
+.tts{border:0;background:linear-gradient(180deg,#2f7fe0,#1452a8);color:#fff;font:inherit;font-size:15px;font-weight:700;padding:8px 16px;border-radius:20px;cursor:pointer;margin:0 0 12px;box-shadow:0 2px 6px rgba(20,82,168,.3)}
+.aik{display:flex;align-items:baseline;gap:10px;margin:6px 0 4px;padding:6px 12px;background:linear-gradient(90deg,#eef4ff,#fff);border-left:4px solid #1452a8}.aik b{color:#0a2a5e}.aik small{color:#5b6b80;font-size:12px}
+.aistat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#e1e6ed;border:1px solid #e1e6ed;margin:18px 0 8px}.aistat div{background:linear-gradient(180deg,#fff,#f4f7fb);padding:14px 10px;text-align:center}.aistat b{display:block;font-size:32px;color:#1452a8;font-variant-numeric:tabular-nums;line-height:1.1}.aistat span{font-size:13px;color:#43536a}
+.aisw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:8px}.aic{display:block;background:#fff;border:1px solid #e1e6ed;border-top:4px solid #1452a8;padding:16px;color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s}.aic:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(10,42,94,.12)}.aic i{font-style:normal;font-size:28px}.aic b{display:block;font-size:18px;color:#0a2a5e;margin:6px 0}.aic p{margin:0 0 8px;font-size:14px;color:#43536a;line-height:1.6}.aic em{font-style:normal;color:#c8102e;font-weight:700;font-size:14px}
+@media(max-width:640px){.aistat{grid-template-columns:repeat(2,minmax(0,1fr))}.aisw{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -560,7 +566,7 @@ const WORKS=[{title:'紅桃傳奇 光透珍珠美顏棒',by:'李大誠導演團�
 const AD_EVERY=10; // 滿 10 則不同新聞插 1 則廣告；不足 10 則不補播
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const by=id=>ITEMS.find(i=>i.id===id);
-const d=new Date();$('#today').textContent=`${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日 星期${'日一二三四五六'[d.getDay()]}`;
+const tk=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');$('#today').innerHTML=`${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日 星期${'日一二三四五六'[d.getDay()]}　<b class="clk">${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}</b>`};tk();setInterval(tk,1000);
 const FIXED_SITE='n';let SITE=FIXED_SITE;
 const closes=[['12/1',41540.04],['12/2',41252.01],['12/3',42043.09],['12/4',40963.46],['12/7',38886.28],['12/8',38976.81],['12/9',38633.29],['12/10',38880.12],['12/11',36814.39]];
 /* 跑馬燈：12/14 李導要放回、做大做鮮豔。只放日期提醒短句（不照抄標題），點了開那則新聞；審核每輪換稿時一起換 */
@@ -635,8 +641,12 @@ const NEW_TAB=false; // 正式站設 true：點新聞另開新分頁；預覽環
 let backTo='';
 function openArticle(id){if(NEW_TAB){const w=window.open(location.href.split('#')[0]+'#a-'+id,'_blank');if(w){try{w.opener=null}catch(e){}return}}
  const h=location.hash;if(!h.startsWith('#a-'))backTo=h;location.hash='#a-'+id;window.scrollTo(0,0)}
+function ttsBind(i){const b=$('#tts');if(!b)return;const S=speechSynthesis;S.cancel();b.onclick=()=>{if(S.speaking){S.cancel();b.textContent='🔊 AI 語音朗讀';return}
+ const u=new SpeechSynthesisUtterance([i.title,i.sum,...i.facts.map(f=>f[0]+'，'+f[1])].join('。'));u.lang='zh-TW';u.rate=1.05;const v=S.getVoices().find(x=>/zh[-_]TW/i.test(x.lang));if(v)u.voice=v;
+ u.onend=u.onerror=()=>{b.textContent='🔊 AI 語音朗讀'};b.textContent='⏹ 停止朗讀';S.speak(u)}}
+window.addEventListener('hashchange',()=>{if('speechSynthesis' in window&&!location.hash.startsWith('#a-'))speechSynthesis.cancel()});
 function drawArticle(i){const c=CH[i.ch];const rel=ITEMS.filter(x=>x.id!==i.id&&(x.ch===i.ch||(SITE==='l'&&x.area&&x.area===i.area))).filter(x=>SITE!=='l'||x.area).slice(0,5);
- $('#artv').innerHTML=`<button type="button" class="back" id="artback">← 回上一頁</button><div class="tg">${esc(c[0])}｜${esc(i.tag)}｜${esc(i.date)}</div><h1>${esc(i.title)}</h1><p class="lede">${esc(i.sum)}</p>${i.img?`<figure><img src="hero_${i.id}.jpg" alt=""><figcaption>${i.ai?'圖片：AI 示意，非現場照片':'照片：'+esc(i.cr)}</figcaption></figure>`:''}<ul class="fl">${i.facts.map(f=>`<li><span>${esc(f[0])}</span>${esc(f[1])}</li>`).join('')}</ul><div class="src">原始來源：${i.src.map(x=>`${x[1]?`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`:`<span>${esc(x[0])}</span>`}`).join('')}</div>${shareRow(i)}`;fillSlots($('#artv'));$('#artback').onclick=()=>{location.hash=backTo||'#top';if(!backTo)window.scrollTo(0,0)}}
+ $('#artv').innerHTML=`<button type="button" class="back" id="artback">← 回上一頁</button><div class="tg">${esc(c[0])}｜${esc(i.tag)}｜${esc(i.date)}</div><h1>${esc(i.title)}</h1><p class="lede">${esc(i.sum)}</p>${("speechSynthesis" in window)?`<button type="button" class="tts" id="tts">🔊 AI 語音朗讀</button>`:""}${i.img?`<figure><img src="hero_${i.id}.jpg" alt=""><figcaption>${i.ai?'圖片：AI 示意，非現場照片':'照片：'+esc(i.cr)}</figcaption></figure>`:''}<div class="aik"><b>AI 重點整理</b><small>每一點都對照過下方原始來源</small></div><ul class="fl">${i.facts.map(f=>`<li><span>${esc(f[0])}</span>${esc(f[1])}</li>`).join('')}</ul><div class="src">原始來源：${i.src.map(x=>`${x[1]?`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`:`<span>${esc(x[0])}</span>`}`).join('')}</div>${shareRow(i)}`;fillSlots($('#artv'));ttsBind(i);$('#artback').onclick=()=>{location.hash=backTo||'#top';if(!backTo)window.scrollTo(0,0)}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-art]');if(b){e.preventDefault();openArticle(b.dataset.art)}});
 function row(i,k){const ph=i.img?(i.ai?`<span class="pw"><img src="hero_${i.id}.jpg" alt="" loading="lazy"><span class="aitag">AI 示意</span></span>`:`<img src="hero_${i.id}.jpg" alt="" loading="lazy">`):'';
  return `<div class="r${i.img?'':' txt'}"${!k||k===i.ch?` id="n-${i.id}"`:''}><button class="rh" data-aid="${i.id}">${ph}<div><span class="tg">${esc(i.tag)}</span><h4>${esc(i.title)}</h4><p>${esc(i.sum)}</p><div class="dt2">${esc(i.date)}　<span class="more">看全文 ▸</span></div></div></button><div class="rb"><ul class="fl">${i.facts.map(f=>`<li><span>${esc(f[0])}</span>${esc(f[1])}</li>`).join('')}</ul><div class="src">原始來源：${i.src.map(x=>`${x[1]?`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`:`<span>${esc(x[0])}</span>`}`).join('')}</div><div class="cr">${i.img?(i.ai?'圖片：AI 示意，非現場照片':'照片：'+esc(i.cr)):''}</div>${shareRow(i)}</div></div>`}
@@ -768,13 +778,16 @@ function buildHome(){const H=$('#home');if(!H)return;
  <div class="hside">${gl.length?`<div class="hgr"><h2 class="hh">政府補助截止</h2><ul>${gl.slice(0,4).map(g=>`<li><span>${esc(g.name.replace(/（.*?）/g,''))}</span><em>${esc(g.end?g.end.slice(5).replace('-','/'):'長期受理')}</em></li>`).join('')}</ul><a class="more" href="#p-grant">看全部補助 ›</a></div>`:''}
   ${Hs?`<div><h2 class="hh">本站服務</h2><a class="hbox" href="${esc(Hs.go)}">${Hs.img?`<img src="${esc(Hs.img)}" alt="">`:''}<b>${esc(Hs.h)}</b><span>${esc(Hs.p)}</span><em>${esc(Hs.cta)}</em>${Hs.cr?`<small>${esc(Hs.cr)}</small>`:''}</a></div>`:''}
 </div></div>
- <div id="nlpslot"></div><h2 class="hh">實用資訊<small>長期用得到，每則附出處</small></h2><div class="hg3 hg3w">${late.map(i=>card(i)).join('')}</div>
+ <div id="nlpslot"></div><div class="aistat"><div><b data-k="n">0</b><span>首頁新聞，每則查證</span></div><div><b data-k="s">0</b><span>官方與主辦單位來源</span></div><div><b data-k="r">0</b><span>個地區（北中南東離島）</span></div><div><b data-k="p">0</b><span>張真實照片</span></div></div>
+ <h2 class="hh">AI 能幫你什麼<small>我們用 AI 跑新聞，也用 AI 幫店家省時間</small></h2>
+ <div class="aisw"><a class="aic" href="#p-partner"><i>🕵️</i><b>一日員工</b><p>導演團隊進店當一天員工，找出每天最花時間的工作，看哪些能交給 AI，拍下前後差別。</p><em>邀我們來拍 ›</em></a><a class="aic" href="#p-partner"><i>🎬</i><b>企業理念專訪</b><p>把老闆的創業故事和理念拍成專訪，放上民生在地新聞首頁。</p><em>預約專訪 ›</em></a><a class="aic" href="#p-about"><i>🤖</i><b>AI 新聞編輯台</b><p>AI 每天找新聞、到官方核對、整理重點，最後由真人審核才上線；每則文章都能用 AI 語音朗讀。</p><em>看我們怎麼做 ›</em></a></div>
+ <h2 class="hh">實用資訊<small>長期用得到，每則附出處</small></h2><div class="hg3 hg3w">${late.map(i=>card(i)).join('')}</div>
  ${sec('各地景點・展覽','開放時間、門票以官方公告為準','ev',ev,'hev',i=>/免費/.test(i.title+i.sum)?'<span class="hfree">免費</span>':'')}
  ${sec('地方好康・福利','金額、條件寫清楚，以主辦單位公告為準','deal',deal)}
  ${sec('財經・實用工具','不放沒查到的數字','fin',fin)}
  <h2 class="hh">本站作品<small>李大誠導演團隊｜商品影片、形象影片都能合作</small><a class="more" href="https://www.instagram.com/david64282003/" target="_blank" rel="noopener">看更多作品（Instagram）›</a></h2>
  <div class="hg4 hworks">${MYWORKS.map(w=>`<a class="hcard hwk" href="#p-partner"><img src="${esc(w.img)}" alt="" loading="lazy"><span class="htg">本站作品</span><div class="ht">${esc(w.t)}</div><div class="hmeta">${esc(w.m)}</div></a>`).join('')}<a class="hcard hwk hcta" href="#p-partner"><div class="hctain"><b>想拍商品或形象影片？</b><span>從腳本、拍攝到剪接一次完成</span><em>看合作方式 ›</em></div></a></div>`;
- const n=$('#nlp');if(n)$('#nlpslot').replaceWith(n);
+ const n=$('#nlp');if(n)$('#nlpslot').replaceWith(n);{const ids=[...new Set([...H.querySelectorAll('[data-aid]')].map(e=>e.dataset.aid))],hs=ids.map(by).filter(Boolean),V={n:hs.length,s:new Set(hs.flatMap(i=>(i.src||[]).map(x=>x[0]))).size,r:new Set(hs.map(i=>i.rg).filter(r=>r&&r!=='全國')).size,p:hs.filter(i=>i.img).length};H.querySelectorAll('.aistat b[data-k]').forEach(b=>b.dataset.n=V[b.dataset.k])}document.querySelectorAll('.aistat b[data-n]').forEach(b=>{const t=+b.dataset.n;let k=0;const st=()=>{k+=Math.max(1,Math.ceil(t/25));b.textContent=Math.min(k,t);if(k<t)requestAnimationFrame(st)};st()});
  H.onclick=e=>{if(e.target.closest('.cnav,.cdots'))return;const c=e.target.closest('[data-aid]');if(c)openArticle(c.dataset.aid)};
  const CR=$('#hcar');if(CR&&CR.querySelectorAll('.cslide').length>1){const S=[...CR.querySelectorAll('.cslide')],D=[...CR.querySelectorAll('.cdots span')];let k=0,tm;
   const go=n=>{k=(n+S.length)%S.length;S.forEach((s,j)=>s.classList.toggle('on',j===k));D.forEach((d,j)=>d.classList.toggle('on',j===k))};
