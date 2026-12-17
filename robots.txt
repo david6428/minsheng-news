@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://david6428.github.io/minsheng-news/sitemap.xml
