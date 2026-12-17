@@ -359,6 +359,7 @@ footer.ft{background:linear-gradient(180deg,#0a2a5e,#071d42)!important;color:#c9
 .cnav:hover{background:rgba(20,82,168,.9)}.cp{left:12px}.cn{right:12px}
 .cdots{display:flex;gap:8px;justify-content:center;padding-top:12px}.cdots span{width:10px;height:10px;border-radius:50%;background:#c9d3de;cursor:pointer}.cdots span.on{background:linear-gradient(180deg,#2f7fe0,#1452a8);width:26px;border-radius:5px}
 .hg3w{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bm{background:#fff;border:1px solid #e1e6ed;border-left:5px solid #1452a8;padding:16px 20px;margin:14px 0 6px}.bm h3{margin:0 0 8px;color:#0a2a5e;font-size:19px}.bm ol{margin:0;padding-left:22px;line-height:1.8}.bm b{color:#0a2a5e}.bmc{margin:10px 0 0;font-weight:700}.bmc a{color:#c8102e}
 </style>
 </head>
 <body>
@@ -405,6 +406,12 @@ footer.ft{background:linear-gradient(180deg,#0a2a5e,#071d42)!important;color:#c9
  <h2 class="sec" id="about">關於我們<small>導演李大誠帶隊</small></h2>
  <div class="about"><figure><img src="award.jpg" alt="團隊在全國青年提案競賽頒獎典禮領取第一名"><figcaption>團隊獲全國青年提案競賽第一名（勞動部指導）</figcaption></figure>
   <div><p>民生在地新聞專做民生經濟：哪裡有好康、補助和優惠，就幫你查清楚寫出來。由資深影視導演李大誠帶領，十年以上影視製作經驗，作品涵蓋品牌形象片、電商與購物台影片、節目與微電影。</p></div></div>
+ <div class="bm"><h3>我們怎麼運作</h3><ol>
+  <li><b>讀者免費看：</b>每則好康、補助、活動都先到官方或主辦方查證，附原始來源。</li>
+  <li><b>店家在地專訪免費：</b>我們到店採訪，寫成專訪放上首頁，店家不用付錢。</li>
+  <li><b>形象影片與廣告：</b>想要完整影片、首頁大框曝光或社群轉發的店家，再談付費合作。</li>
+  <li><b>地方單位合作：</b>公所、協會的活動與政策宣導，我們可以採訪報導、拍攝影片。</li>
+ </ol><p class="bmc">合作請洽：<a href="tel:0916681299">0916-681-299</a>（李導）</p></div>
 
  <h2 class="sec" id="partner">廣告與合作<small>想在民生在地新聞曝光？我們也能幫你拍、幫你播</small></h2>
  <div class="cmpw"><table class="cmp" id="cmp"></table></div>
@@ -640,7 +647,7 @@ fillSlots();
 function setOpen(r,on){r.classList.toggle('open',on);const m=r.querySelector('.more');if(m)m.textContent=on?'收起 ▴':'點開看重點與來源 ▾'}
 document.querySelectorAll('.lst').forEach(L=>L.onclick=e=>{const h=e.target.closest('.rh');if(!h)return;openArticle(h.dataset.aid)});
 function openItem(id,noScroll){const r=document.getElementById('n-'+id);if(!r)return;setOpen(r,true);if(!noScroll)r.scrollIntoView({behavior:'smooth',block:'start'})}
-const PG={ev:['#events'],old:['#old'],grant:['#grant'],deal:['#deals'],min:['#livelihood'],fin:['#finance'],ai:['#ai'],iv:['#interviews'],vid:['#videos','.row2'],about:['#about','.about'],partner:['#partner','.cmpw','#svc']};
+const PG={ev:['#events'],old:['#old'],grant:['#grant'],deal:['#deals'],min:['#livelihood'],fin:['#finance'],ai:['#ai'],iv:['#interviews'],vid:['#videos','.row2'],about:['#about','.about','.bm'],partner:['#partner','.cmpw','#svc']};
 if(!$('#c-old').children.length){$('#oldbox').remove();document.querySelectorAll('a[href="#p-old"]').forEach(a=>a.remove());delete PG.old} // 舊聞沒有帶照片的稿就整區不放
 const pgName=k=>({ev:'活動展演',old:'舊聞',grant:'政府補助',deal:SITE==='l'?'地方好康':'好康',min:'民生',fin:'財經',ai:'AI',iv:'在地專訪',vid:'影音',about:'關於我們',partner:SITE==='l'?'店家合作':'廣告與合作','rg-tpe':'臺北市','rg-ntpc':'新北市','rg-tyn':'桃園市','rg-oth':'其他縣市'})[k]||k;
 function route(){const h=location.hash;let k=null;const am=h.match(/^#a-([a-z0-9]+)$/);if(am&&by(am[1])){drawArticle(by(am[1]));k='art'}else if(h==='#grant')k='grant';else{const m=h.match(/^#p-([a-z-]+)$/);if(m)k=m[1]}
