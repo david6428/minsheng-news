@@ -369,6 +369,13 @@ footer.ft{background:linear-gradient(180deg,#0a2a5e,#071d42)!important;color:#c9
 /* 12/17 李導：紅底跑馬燈改漸層 */
 .tick{background:linear-gradient(90deg,#7a0a12 0%,#c8102e 22%,#e8343f 50%,#c8102e 78%,#0a2a5e 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(0,0,0,.18),0 2px 8px rgba(10,42,94,.25)}
 .tick .tw{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 50%,rgba(0,0,0,.10))}
+
+/* 第二條跑馬：合作模式（李導 12/18 語音） */
+.tick.tick2{background:linear-gradient(90deg,#071d45 0%,#0a2a5e 22%,#1f5fbf 50%,#0a2a5e 78%,#7a0a12 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -2px 0 rgba(0,0,0,.2),0 2px 8px rgba(10,42,94,.25)}
+.tick.tick2 .kx{background:linear-gradient(180deg,#ffffff,#dfe8f7 60%,#c3d3ee)!important;color:#0a2a5e!important}
+.tick.tick2 .tw div{font-size:17px;padding:7px 0;animation-duration:110s}
+.tick.tick2 .tw b{color:#ffd43b}.tick.tick2 .sep{color:#9fc0ff}
+@media(max-width:640px){.tick.tick2 .tw div{font-size:14.5px;animation-duration:85s}}
 </style>
 </head>
 <body>
@@ -381,6 +388,7 @@ footer.ft{background:linear-gradient(180deg,#0a2a5e,#071d42)!important;color:#c9
 <nav data-site="l"><a class="hm" href="#top">首頁</a><a href="#p-rg-tpe">臺北</a><a href="#p-rg-ntpc">新北</a><a href="#p-rg-tyn">桃園</a><a href="#p-deal">地方好康</a><a href="#p-iv">在地專訪</a><a href="#p-vid">影音</a><a href="#p-grant">補助申請</a><a href="#p-partner">店家合作</a></nav>
 <button class="thm" id="thm">深色模式</button></div></header>
 <div class="tick"><span class="kx" id="kx">快訊</span><div class="tw"><div id="tk"></div></div></div>
+<div class="tick tick2" id="tick2"><span class="kx">合作</span><div class="tw"><div id="tk2"></div></div></div>
 <main class="wrap lay" id="top">
 <div class="mainc">
  <div id="home"></div>
@@ -574,6 +582,9 @@ const FIXED_SITE='n';let SITE=FIXED_SITE;
 const closes=[['12/1',41540.04],['12/2',41252.01],['12/3',42043.09],['12/4',40963.46],['12/7',38886.28],['12/8',38976.81],['12/9',38633.29],['12/10',38880.12],['12/11',36814.39]];
 /* 跑馬燈：12/14 李導要放回、做大做鮮豔。只放日期提醒短句（不照抄標題），點了開那則新聞；審核每輪換稿時一起換 */
 const TK=/*@@TK@@*/[];
+
+const TK2=[['互惠合作','在地店家專訪免費，報導上站、互相分享導流'],['新聞聯播','歡迎網路新聞媒體互相轉載聯播，註明出處、互換連結'],['企業理念專訪','把老闆的創業故事和理念拍成專訪，放上首頁'],['一日員工','導演團隊進店當一天員工，找出哪些工作能交給 AI'],['形象影片','商品與形象影片，從腳本、拍攝到剪接一次完成'],['地方單位合作','地方活動、補助與在地資訊一起推廣'],['廣告版位','首頁與文章頁版位，歡迎洽談'],['洽詢','電話 0916-681-299（李導）']];
+function drawTick2(){const t=TK2.map(x=>x[0]==='洽詢'?`<a href="tel:0916681299"><b>${esc(x[0])}</b>${esc(x[1])}</a>`:`<a href="#p-partner"><b>${esc(x[0])}</b>${esc(x[1])}</a>`).join('<span class="sep">◆</span>');$('#tk2').innerHTML=t+'<span class="sep">◆</span>'+t+'<span class="sep">◆</span>'}
 function drawTick(){const L=TK.filter(t=>by(t[2]));if(!L.length){$('.tick').style.display='none';return}const t=L.map(x=>`<a data-tk="${x[2]}"><b>${esc(x[0])}</b>${esc(x[1])}</a>`).join('<span class="sep">◆</span>');$('#tk').innerHTML=t+'<span class="sep">◆</span>'+t+'<span class="sep">◆</span>';$('#tk').onclick=e=>{const a=e.target.closest('[data-tk]');if(a)openArticle(a.dataset.tk)}}
 
 function chartSVG(dark){const W=560,H=250,p={l:56,r:16,t:14,b:30},mn=36000,mx=43000,gc=dark?'#2a3a4c':'#e3e7ec',tc=dark?'#c5cfdb':'#5a6877',lc=dark?'#f2b84b':'#b87400',last=dark?'#ff6b5e':'#d6372b';
@@ -751,7 +762,7 @@ function applySite(k){SITE=k;const L=k==='l';document.body.classList.toggle('loc
  document.querySelector('#deals .dname').textContent=L?'地方好康':'好康';
  const iv=document.querySelector('#interviews').parentNode;if(L)$('#localwrap').after(iv);else document.querySelector('#finance').parentNode.after(iv);
  document.querySelectorAll('#nl .it').forEach(x=>{const i=by(x.dataset.id);x.classList.toggle('hide',L&&!i.area)});
- drawTick();buildStage(L?['a','b','c','d','i']:HERO);route()}
+ drawTick();drawTick2();buildStage(L?['a','b','c','d','i']:HERO);route()}
 drawLocal();
 /* 搜尋：在即時新聞裡找標題、摘要、重點 */
 $('#srch').onsubmit=e=>{e.preventDefault();if(location.hash&&location.hash!=='#top'){history.replaceState(null,'',location.pathname+location.search);route()}const q=$('#q').value.trim();let n=0;$('#nlp').classList.toggle('on',!!q);document.querySelectorAll('#nl .it').forEach(x=>{const i=by(x.dataset.id);const off=SITE==='l'&&!i.area;const hit=!q||(i.title+i.sum+i.tag+i.facts.flat().join('')).includes(q);x.classList.toggle('hide',off||!hit);if(!off&&hit)n++});

@@ -42,6 +42,7 @@ blob=json.dumps(cur+arc,ensure_ascii=False)+json.dumps(cfg,ensure_ascii=False)
 for bad in ['民生地方新聞','大程新聞網','大程地方新聞網','待補','範例','Lorem','Coming soon']:
     if bad in blob:err.append(f'出現不准的字：{bad}')
 _t=open(os.path.join(D,'template.html'),encoding='utf8').read()
+if 'id="tick2"' not in _t:err.append('第二條合作跑馬燈不見了（李導 12/18：合作模式另一條跑馬一直跑）')
 for bad in ['大程','大成新聞','民生地方新聞']:
     if bad in _t:err.append(f'版面出現舊站名：{bad}（站名一律民生在地新聞）')
 if err:
