@@ -49,7 +49,7 @@ for b in biz:
     n=b.get('id','?')
     if not re.fullmatch(r'[a-z0-9-]+',n):err.append(f'商業模式頁 id 不合格：{n}')
     if b.get('kind') not in ('biz','course','recruit','col'):err.append(f'{n} kind 不對')
-    for k in ['t','sub','img','cr','body']:
+    for k in ['t','sub','body']+(['cr'] if b.get('img') else []):
         if not b.get(k):err.append(f'{n} 缺 {k}')
     body=b.get('body') or []
     if len(body)<3 or sum(len(x) for x in body)<300:err.append(f'{n} 內文太短（至少 3 段、300 字）')
@@ -108,7 +108,7 @@ llm+=['','## 關於與合作',f'- [我們怎麼運作]({BASE}#p-about)：讀者�
 open(os.path.join(out,'llms.txt'),'w',encoding='utf-8').write('\n'.join(llm))
 open(os.path.join(out,'robots.txt'),'w',encoding='utf-8').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')
 open(os.path.join(out,'sitemap.xml'),'w',encoding='utf-8').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{BASE}</loc><lastmod>{today}</lastmod><changefreq>daily</changefreq></url><url><loc>{BASE}llms.txt</loc><lastmod>{today}</lastmod></url></urlset>\n')
-used=set(re.findall(r"[\w\-]+\.jpg",t))|{b['img'] for b in biz}|{f"hero_{i['id']}.jpg" for i in withimg}
+used=set(re.findall(r"[\w\-]+\.jpg",t))|{b['img'] for b in biz if b.get('img')}|{f"hero_{i['id']}.jpg" for i in withimg}
 for f in os.listdir(os.path.join(D,'images')):
     if f in used:shutil.copy(os.path.join(D,'images',f),out)
 open(os.path.join(out,'.nojekyll'),'w').close()
