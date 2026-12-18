@@ -427,7 +427,14 @@ header nav{scrollbar-width:none}header nav::-webkit-scrollbar{display:none}
 @media(max-width:1000px){.ed{grid-template-columns:1fr}#home .hcar .cslide.on{display:block}#home .hcar .ht{font-size:22px;margin-top:6px}#home .hcar .cdots{left:0}.edt6{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.ed2,.edg2{grid-template-columns:1fr}.edl,.edg2 .edl{grid-template-columns:100px 1fr}.edl img,.edg2 .edl img{width:100px}}
 </style>
-</head>
+<style>/* 12/18 李導選 C 星空極光當整站背景（Unsplash，Claude建）*/
+html{background:#070a14}body{background:transparent!important;position:relative}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(5,8,20,.25),rgba(5,8,20,.45)),url(bg_aurora.jpg) center/cover no-repeat}
+main.lay{background:#fff!important;max-width:1280px;margin-top:16px!important;margin-bottom:16px;border-radius:6px;box-shadow:0 6px 30px rgba(0,0,0,.35);padding-left:18px!important;padding-right:18px!important;padding-bottom:18px}
+body.dark main.lay{background:#16191d!important}
+.ft .bgcr{margin-top:6px;font-size:12px;opacity:.8}
+@media(max-width:640px){main.lay{margin-top:8px!important;border-radius:0;padding-left:10px!important;padding-right:10px!important}}
+</style></head>
 <body>
 <div class="ub"><div class="wrap"><span id="today"></span><a href="#p-about">關於我們</a><form class="srch" id="srch" role="search"><input id="q" placeholder="搜尋新聞" aria-label="搜尋新聞"><button>搜尋</button></form></div></div>
 <div class="mh"><div class="wrap"><a href="#top" class="lg" id="lg">民生在地新聞<small id="lgs">每天查證過才上</small></a>
@@ -494,7 +501,7 @@ header nav{scrollbar-width:none}header nav::-webkit-scrollbar{display:none}
 <footer class="ft"><div class="wrap"><nav class="fcat"><b>分類</b><a href="#top">首頁</a><a href="#p-deal">好康</a><a href="#p-ev">活動展演</a><a href="#p-min">民生</a><a href="#p-fin">財經</a><a href="#p-ai">AI</a><a href="#p-grant">補助申請</a><a href="#p-partner">廣告與合作</a><a href="#p-about">關於我們</a></nav><div class="cols">
  <div><b id="ftn">民生在地新聞</b></div>
  <div><b>聯絡我們</b><span id="ftc"></span></div></div>
- <div class="cp">@@CP@@</div></div></footer>
+ <div class="cp">@@CP@@</div><div class="bgcr">背景照片：Unsplash</div></div></footer>
 
 <script>
 const CH={ev:['活動展演','ev'],deal:['好康','deal'],min:['民生',''],fin:['財經','fin'],ai:['AI','ai']};
