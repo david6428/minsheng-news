@@ -401,7 +401,7 @@ footer.ft{background:linear-gradient(180deg,#0a2a5e,#071d42)!important;color:#c9
  <div id="localwrap" data-site="l"></div>
  <section class="box" data-site="n"><h2 class="sec" id="livelihood">民生<small>食・衣・住・行・育・樂</small></h2><div class="lst" id="c-min"></div></section>
  <section class="box" data-site="n"><h2 class="sec" id="finance">財經<small>資料來源：中央社、央行；不放沒查到的數字</small></h2><div class="lst" id="c-fin"></div></section>
- <section class="box"><h2 class="sec" id="interviews">在地專訪<small>大程記者實地拜訪的店家與人物</small></h2><div class="iv" id="iv"></div>
+ <section class="box"><h2 class="sec" id="interviews">在地專訪<small>本站記者實地拜訪的店家與人物</small></h2><div class="iv" id="iv"></div>
   <p class="ivrule" id="ivrule"></p></section>
  <section class="box" data-site="n"><h2 class="sec" id="ai">AI<small>新模型、新工具，每則附原始來源</small></h2><div class="lst" id="c-ai"></div></section>
  <section class="box" id="oldbox"><h2 class="sec" id="old">舊聞<small>前幾天的新聞，內容可能已過期，以原始來源為準</small></h2><div class="lst" id="c-old"></div></section>
@@ -553,7 +553,7 @@ const ADS=AD_LIST.filter(a=>a.paid===true&&(!a.until||a.until>=today0)&&(!a.slot
 const SLOT_NAME={top:['頁首橫幅','970×90，手機 320×100'],side:['側欄方框','300×250，捲動時固定'],feed:['列表內原生廣告','排在新聞列表第 3 則後'],article:['文章內廣告','點開新聞後、重點下方'],pop:['右下滑出廣告','進站 5 秒後出現，可關閉，每次造訪一次']};
 const slotAd=k=>AD_LIST.filter(a=>a.paid===true&&a.slot===k&&(!a.until||a.until>=today0));
 let slotN={};
-/* 沒有付費廣告時，版位放大程自家服務與作品（真的內容、真的能點），不放招租或空格 */
+/* 沒有付費廣告時，版位放本站自家服務與作品（真的內容、真的能點），不放招租或空格 */
 const HOUSE=[{h:'金獎導演團隊，幫你拍商品與形象影片',p:'從腳本、拍攝到剪接一次完成',cta:'看合作方式 ▸',go:'#p-partner',img:'house_1.jpg',cr:'示意地點：西門町　圖／Wikimedia Commons CC BY-SA 3.0'}]; // 全站只放這一則自家廣告，只在側欄
 const HOUSE_START={top:0,side:1,feed:2,article:0,pop:0};
 function fillSlots(root){(root||document).querySelectorAll('.adslot:not([data-done])').forEach(el=>{const k=el.dataset.slot,L=slotAd(k);el.dataset.done=1;
@@ -564,7 +564,7 @@ function fillSlots(root){(root||document).querySelectorAll('.adslot:not([data-do
 /* 預覽示範用：讓李導看到廣告在輪播裡的樣子；正式版拿掉 */
 const PREVIEW_DEMO=false;
 const DEMO_AD={title:'這裡是付費廣告的位置',by:'示範位，尚未售出',poster:'',video:'',demo:true};
-/* 大程自家作品：李導放進「影音作品」資料夾幾支，大框就輪幾支；標「大程作品」，點了才播 */
+/* 本站自家作品：李導放進「影音作品」資料夾幾支，大框就輪幾支；標「本站作品」，點了才播 */
 const WORKS=[{title:'紅桃傳奇 光透珍珠美顏棒',by:'李大誠導演團隊作品｜momo 購物台商品影片',poster:'ad_momo.jpg',video:'',house:true}]; // 12/14：照片廣告放回大框，不放播放鈕（影片播不出來就不放）
 const AD_EVERY=10; // 滿 10 則不同新聞插 1 則廣告；不足 10 則不補播
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

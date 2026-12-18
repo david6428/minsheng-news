@@ -41,6 +41,9 @@ for h in cfg['hero']:
 blob=json.dumps(cur+arc,ensure_ascii=False)+json.dumps(cfg,ensure_ascii=False)
 for bad in ['民生地方新聞','大程新聞網','大程地方新聞網','待補','範例','Lorem','Coming soon']:
     if bad in blob:err.append(f'出現不准的字：{bad}')
+_t=open(os.path.join(D,'template.html'),encoding='utf8').read()
+for bad in ['大程','大成新聞','民生地方新聞']:
+    if bad in _t:err.append(f'版面出現舊站名：{bad}（站名一律民生在地新聞）')
 if err:
     print('檢查沒過，網站不更新：');[print(' -',e) for e in err];sys.exit(1)
 t=open(os.path.join(D,'template.html'),encoding='utf-8').read()
