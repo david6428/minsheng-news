@@ -41,6 +41,31 @@ for h in cfg['hero']:
 blob=json.dumps(cur+arc,ensure_ascii=False)+json.dumps(cfg,ensure_ascii=False)
 for bad in ['民生地方新聞','大程新聞網','大程地方新聞網','待補','範例','Lorem','Coming soon']:
     if bad in blob:err.append(f'出現不准的字：{bad}')
+# 商業模式／招生／招募／專欄詳細頁（Claude建 2026-12-18）：內文 GPT 寫、版面 Claude；沒過檢查就不上線
+biz=J('data/biz.json') if os.path.exists(os.path.join(D,'data','biz.json')) else []
+bids=[b.get('id','') for b in biz]
+if len(set(bids))!=len(bids):err.append('商業模式頁 id 重複')
+for b in biz:
+    n=b.get('id','?')
+    if not re.fullmatch(r'[a-z0-9-]+',n):err.append(f'商業模式頁 id 不合格：{n}')
+    if b.get('kind') not in ('biz','course','recruit','col'):err.append(f'{n} kind 不對')
+    for k in ['t','sub','img','cr','body']:
+        if not b.get(k):err.append(f'{n} 缺 {k}')
+    body=b.get('body') or []
+    if len(body)<3 or sum(len(x) for x in body)<300:err.append(f'{n} 內文太短（至少 3 段、300 字）')
+    if b.get('img') and not os.path.exists(os.path.join(D,'images',b['img'])):err.append(f'{n} 照片檔不存在')
+    elif b.get('img'):
+        h=hashlib.sha256(open(os.path.join(D,'images',b['img']),'rb').read()).hexdigest()
+        if h in seen:err.append(f'{n} 照片和 {seen[h]} 重複')
+        seen[h]=n
+    if b.get('cr') and not re.search(r'圖／',b['cr']):err.append(f'{n} 圖說沒寫作者授權')
+    s=json.dumps(b,ensure_ascii=False)
+    for bad in ['待補','範例','敬請期待','Lorem','Coming soon','大程','大成新聞','民生地方新聞','TBD']:
+        if bad in s:err.append(f'{n} 出現不准的字：{bad}')
+    if re.search(r'(NT\$|\$\s?\d|\d[\d,]*\s?(元|萬元|塊))',s):err.append(f'{n} 出現價格（規則：不寫價格）')
+    for ph in re.findall(r'09\d{2}-?\d{3}-?\d{3}',s):
+        if ph.replace('-','')!='0916681299':err.append(f'{n} 出現不是李導的電話：{ph}')
+    if b.get('kind')=='col' and '正妹' in b.get('t','') and '18' not in s:err.append(f'{n} 正妹專訪要寫明受訪者須年滿 18 歲')
 _t=open(os.path.join(D,'template.html'),encoding='utf8').read()
 if 'id="tick2"' not in _t:err.append('第二條合作跑馬燈不見了（李導 12/18：合作模式另一條跑馬一直跑）')
 for bad in ['大程','大成新聞','民生地方新聞']:
@@ -49,7 +74,7 @@ if err:
     print('檢查沒過，網站不更新：');[print(' -',e) for e in err];sys.exit(1)
 t=open(os.path.join(D,'template.html'),encoding='utf-8').read()
 js=lambda o:json.dumps(o,ensure_ascii=False).replace('</','<\\/')
-t=t.replace('/*@@CURRENT@@*/[]',js(cur)).replace('/*@@ARCHIVE@@*/[]',js(arc)).replace('/*@@HERO@@*/[]',js(cfg['hero'])).replace('/*@@TK@@*/[]',js(cfg['ticker']))
+t=t.replace('/*@@CURRENT@@*/[]',js(cur)).replace('/*@@ARCHIVE@@*/[]',js(arc)).replace('/*@@HERO@@*/[]',js(cfg['hero'])).replace('/*@@TK@@*/[]',js(cfg['ticker'])).replace('/*@@BIZ@@*/[]',js(biz))
 cp=cfg['checked_note'].replace('&','&amp;').replace('<','&lt;')
 t=t.replace('@@CP@@',cp)
 assert '@@' not in t,'模板還有沒換掉的位置'
@@ -83,7 +108,7 @@ llm+=['','## 關於與合作',f'- [我們怎麼運作]({BASE}#p-about)：讀者�
 open(os.path.join(out,'llms.txt'),'w',encoding='utf-8').write('\n'.join(llm))
 open(os.path.join(out,'robots.txt'),'w',encoding='utf-8').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')
 open(os.path.join(out,'sitemap.xml'),'w',encoding='utf-8').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{BASE}</loc><lastmod>{today}</lastmod><changefreq>daily</changefreq></url><url><loc>{BASE}llms.txt</loc><lastmod>{today}</lastmod></url></urlset>\n')
-used=set(re.findall(r"[\w\-]+\.jpg",t))|{f"hero_{i['id']}.jpg" for i in withimg}
+used=set(re.findall(r"[\w\-]+\.jpg",t))|{b['img'] for b in biz}|{f"hero_{i['id']}.jpg" for i in withimg}
 for f in os.listdir(os.path.join(D,'images')):
     if f in used:shutil.copy(os.path.join(D,'images',f),out)
 open(os.path.join(out,'.nojekyll'),'w').close()

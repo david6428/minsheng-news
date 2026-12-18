@@ -376,6 +376,10 @@ footer.ft{background:linear-gradient(180deg,#0a2a5e,#071d42)!important;color:#c9
 .tick.tick2 .tw div{font-size:17px;padding:7px 0;animation-duration:110s}
 .tick.tick2 .tw b{color:#ffd43b}.tick.tick2 .sep{color:#9fc0ff}
 @media(max-width:640px){.tick.tick2 .tw div{font-size:14.5px;animation-duration:85s}}
+.bzh{margin:6px 0 14px}.bzcar{position:relative;overflow:hidden;border:1px solid #e1e6ed;background:#fff;aspect-ratio:21/8}.bzcar .bs{position:absolute;inset:0;opacity:0;transition:opacity .6s;display:block;color:#fff;text-decoration:none}.bzcar .bs.on{opacity:1;z-index:1}.bzcar img{width:100%;height:100%;object-fit:cover;display:block}.bzcar .bt{position:absolute;left:0;right:0;bottom:0;padding:16px 20px;background:linear-gradient(0deg,rgba(6,22,52,.88),rgba(6,22,52,0))}.bzcar .bt span{display:inline-block;background:linear-gradient(90deg,#1452a8,#c8102e);font-size:13px;padding:2px 10px;margin-bottom:6px}.bzcar .bt b{display:block;font-size:24px;line-height:1.3}.bzcar .bt p{margin:4px 0 0;font-size:15px;opacity:.92}.bzcar .bd{position:absolute;right:14px;top:12px;z-index:2;display:flex;gap:6px}.bzcar .bd i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.55);cursor:pointer}.bzcar .bd i.on{background:#fff}
+.bzg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}.bzc{display:block;background:#fff;border:1px solid #e1e6ed;color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s}.bzc:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(10,42,94,.12)}.bzc img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}.bzc div{padding:10px 12px}.bzc span{font-size:12px;color:#1452a8;font-weight:700}.bzc b{display:block;font-size:16px;color:#0a2a5e;margin:3px 0}.bzc p{margin:0;font-size:13px;color:#43536a;line-height:1.55}
+.bzv .pts{padding-left:20px}.bzv .pts li{margin:4px 0}.bzv .ctc{margin:18px 0 6px;padding:14px 16px;border:1px solid #e1e6ed;border-left:4px solid #1452a8;background:linear-gradient(90deg,#f3f7fd,#fff)}.bzv .ctc a{color:#c8102e;font-weight:700;font-size:18px}
+@media(max-width:900px){.bzg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.bzcar{aspect-ratio:4/3}.bzcar .bt b{font-size:19px}}
 </style>
 </head>
 <body>
@@ -584,7 +588,14 @@ const closes=[['12/1',41540.04],['12/2',41252.01],['12/3',42043.09],['12/4',4096
 const TK=/*@@TK@@*/[];
 
 const TK2=[['互惠合作','在地店家專訪免費，報導上站、互相分享導流'],['新聞聯播','歡迎網路新聞媒體互相轉載聯播，註明出處、互換連結'],['企業理念專訪','把老闆的創業故事和理念拍成專訪，放上首頁'],['一日員工','導演團隊進店當一天員工，找出哪些工作能交給 AI'],['形象影片','商品與形象影片，從腳本、拍攝到剪接一次完成'],['地方單位合作','地方活動、補助與在地資訊一起推廣'],['廣告版位','首頁與文章頁版位，歡迎洽談'],['洽詢','電話 0916-681-299（李導）']];
-function drawTick2(){const t=TK2.map(x=>x[0]==='洽詢'?`<a href="tel:0916681299"><b>${esc(x[0])}</b>${esc(x[1])}</a>`:`<a href="#p-partner"><b>${esc(x[0])}</b>${esc(x[1])}</a>`).join('<span class="sep">◆</span>');$('#tk2').innerHTML=t+'<span class="sep">◆</span>'+t+'<span class="sep">◆</span>'}
+const BIZ=/*@@BIZ@@*/[];const BZK={biz:'商業模式',course:'招生課程',recruit:'招募',col:'專欄'};const bzBy=id=>BIZ.find(b=>b.id===id);
+function bizHome(){if(!BIZ.length)return'';const S=BIZ.slice(0,6);
+ return `<h2 class="hh bzh">合作與服務<small>商業模式、課程、招募與專欄，點進去看詳細內容</small></h2><div class="bzcar" id="bzcar">${S.map((b,n)=>`<a class="bs${n?'':' on'}" href="#b-${esc(b.id)}"><img src="${esc(b.img)}" alt="" ${n?'loading="lazy"':''}><div class="bt"><span>${esc(BZK[b.kind])}</span><b>${esc(b.t)}</b><p>${esc(b.sub)}</p></div></a>`).join('')}<div class="bd">${S.map((b,n)=>`<i class="${n?'':'on'}"></i>`).join('')}</div></div><div class="bzg">${BIZ.map(b=>`<a class="bzc" href="#b-${esc(b.id)}"><img src="${esc(b.img)}" alt="" loading="lazy"><div><span>${esc(BZK[b.kind])}</span><b>${esc(b.t)}</b><p>${esc(b.sub)}</p></div></a>`).join('')}</div>`}
+function bizCar(){const C=$('#bzcar');if(!C)return;const S=[...C.querySelectorAll('.bs')],D=[...C.querySelectorAll('.bd i')];if(S.length<2)return;let k=0,tm;const go=n=>{k=(n+S.length)%S.length;S.forEach((s,j)=>s.classList.toggle('on',j===k));D.forEach((d,j)=>d.classList.toggle('on',j===k))};const auto=()=>{clearInterval(tm);tm=setInterval(()=>go(k+1),5000)};D.forEach((d,j)=>d.onclick=e=>{e.preventDefault();go(j);auto()});auto()}
+function drawBiz(b){const rel=BIZ.filter(x=>x.id!==b.id).slice(0,6);
+ $('#artv').innerHTML=`<button type="button" class="back" id="artback">← 回上一頁</button><div class="tg">${esc(BZK[b.kind])}｜民生在地新聞</div><h1>${esc(b.t)}</h1><p class="lede">${esc(b.sub)}</p><figure><img src="${esc(b.img)}" alt=""><figcaption>${esc(b.cr)}</figcaption></figure>${b.body.map(p=>`<p>${esc(p)}</p>`).join('')}${b.points&&b.points.length?`<h3>重點</h3><ul class="pts">${b.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}${b.steps&&b.steps.length?`<h3>${b.kind==='course'?'怎麼報名':b.kind==='recruit'?'怎麼應徵':'怎麼合作'}</h3><ol class="pts">${b.steps.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>`:''}<div class="ctc">洽詢：李導 <a href="tel:0916681299">0916-681-299</a></div>${rel.length?`<h3>其他合作與服務</h3><ul class="rel">${rel.map(x=>`<li><a href="#b-${esc(x.id)}" style="display:block;padding:9px 0;color:inherit;text-decoration:none;font-weight:600">${esc(BZK[x.kind])}｜${esc(x.t)}</a></li>`).join('')}</ul>`:''}`;
+ $('#artback').onclick=()=>history.length>1?history.back():location.hash='#top'}
+function drawTick2(){const L=[...BIZ.map(b=>[BZK[b.kind]+'｜'+b.t,b.sub,'#b-'+b.id]),...TK2.filter(x=>!BIZ.length||x[0]==='洽詢'||!BIZ.some(b=>b.t.includes(x[0])))];const t=L.map(x=>x[0]==='洽詢'?`<a href="tel:0916681299"><b>${esc(x[0])}</b>${esc(x[1])}</a>`:`<a href="${esc(x[2]||'#p-partner')}"><b>${esc(x[0])}</b>${esc(x[1])}</a>`).join('<span class="sep">◆</span>');$('#tk2').innerHTML=t+'<span class="sep">◆</span>'+t+'<span class="sep">◆</span>'}
 function drawTick(){const L=TK.filter(t=>by(t[2]));if(!L.length){$('.tick').style.display='none';return}const t=L.map(x=>`<a data-tk="${x[2]}"><b>${esc(x[0])}</b>${esc(x[1])}</a>`).join('<span class="sep">◆</span>');$('#tk').innerHTML=t+'<span class="sep">◆</span>'+t+'<span class="sep">◆</span>';$('#tk').onclick=e=>{const a=e.target.closest('[data-tk]');if(a)openArticle(a.dataset.tk)}}
 
 function chartSVG(dark){const W=560,H=250,p={l:56,r:16,t:14,b:30},mn=36000,mx=43000,gc=dark?'#2a3a4c':'#e3e7ec',tc=dark?'#c5cfdb':'#5a6877',lc=dark?'#f2b84b':'#b87400',last=dark?'#ff6b5e':'#d6372b';
@@ -674,12 +685,12 @@ function openItem(id,noScroll){const r=document.getElementById('n-'+id);if(!r)re
 const PG={ev:['#events'],old:['#old'],grant:['#grant'],deal:['#deals'],min:['#livelihood'],fin:['#finance'],ai:['#ai'],iv:['#interviews'],vid:['#videos','.row2'],about:['#about','.about','.bm'],partner:['#partner','.cmpw','#svc']};
 if(!$('#c-old').children.length){$('#oldbox').remove();document.querySelectorAll('a[href="#p-old"]').forEach(a=>a.remove());delete PG.old} // 舊聞沒有帶照片的稿就整區不放
 const pgName=k=>({ev:'活動展演',old:'舊聞',grant:'政府補助',deal:SITE==='l'?'地方好康':'好康',min:'民生',fin:'財經',ai:'AI',iv:'在地專訪',vid:'影音',about:'關於我們',partner:SITE==='l'?'店家合作':'廣告與合作','rg-tpe':'臺北市','rg-ntpc':'新北市','rg-tyn':'桃園市','rg-oth':'其他縣市'})[k]||k;
-function route(){const h=location.hash;let k=null;const am=h.match(/^#a-([a-z0-9]+)$/);if(am&&by(am[1])){drawArticle(by(am[1]));k='art'}else if(h==='#grant')k='grant';else{const m=h.match(/^#p-([a-z-]+)$/);if(m)k=m[1]}
- if(k&&k!=='art'&&!(PG[k]||k.startsWith('rg-')))k=null;
+function route(){const h=location.hash;let k=null;const am=h.match(/^#a-([a-z0-9]+)$/);if(am&&by(am[1])){drawArticle(by(am[1]));k='art'}else if(/^#b-/.test(h)&&bzBy(h.slice(3))){drawBiz(bzBy(h.slice(3)));k='biz'}else if(h==='#grant')k='grant';else{const m=h.match(/^#p-([a-z-]+)$/);if(m)k=m[1]}
+ if(k&&k!=='art'&&k!=='biz'&&!(PG[k]||k.startsWith('rg-')))k=null;
  document.querySelectorAll('.mainc>*').forEach(e=>e.classList.remove('pgshow'));
  document.body.classList.toggle('pg',!!k);document.body.classList.toggle('gpage',k==='grant');
  document.querySelectorAll('#localwrap>section').forEach(x=>x.classList.toggle('pghide',!!k&&k.startsWith('rg-')&&x.querySelector('h2').id!==k));
- if(k){(k==='art'?[$('#artv')]:k.startsWith('rg-')?[$('#localwrap')]:PG[k].map(q=>{const e=$(q);return e.closest('section.box')||e})).forEach(e=>e.classList.add('pgshow'));$('#pgbc').innerHTML=`<a href="#top">首頁</a> › ${esc(k==='art'?CH[by(am[1]).ch][0]:pgName(k))}`;scrollTo(0,0)}
+ if(k){(k==='art'||k==='biz'?[$('#artv')]:k.startsWith('rg-')?[$('#localwrap')]:PG[k].map(q=>{const e=$(q);return e.closest('section.box')||e})).forEach(e=>e.classList.add('pgshow'));$('#pgbc').innerHTML=`<a href="#top">首頁</a> › ${esc(k==='art'?CH[by(am[1]).ch][0]:k==='biz'?'合作與服務':pgName(k))}`;scrollTo(0,0)}
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('hm',a.getAttribute('href')===(k?'#p-'+k:'#top')))}
 window.addEventListener('hashchange',route);
 function fromHash(){const m=location.hash.match(/^#n-([a-z0-9]+)$/);if(m)openItem(m[1])}
@@ -795,6 +806,7 @@ function buildHome(){const H=$('#home');if(!H)return;
  <div id="nlpslot"></div><div class="aistat"><div><b data-k="n">0</b><span>首頁新聞，每則查證</span></div><div><b data-k="s">0</b><span>官方與主辦單位來源</span></div><div><b data-k="r">0</b><span>個地區（北中南東離島）</span></div><div><b data-k="p">0</b><span>張真實照片</span></div></div>
  <h2 class="hh">AI 能幫你什麼<small>我們用 AI 跑新聞，也用 AI 幫店家省時間</small></h2>
  <div class="aisw"><a class="aic" href="#p-partner"><i>🕵️</i><b>一日員工</b><p>導演團隊進店當一天員工，找出每天最花時間的工作，看哪些能交給 AI，拍下前後差別。</p><em>邀我們來拍 ›</em></a><a class="aic" href="#p-partner"><i>🎬</i><b>企業理念專訪</b><p>把老闆的創業故事和理念拍成專訪，放上民生在地新聞首頁。</p><em>預約專訪 ›</em></a><a class="aic" href="#p-about"><i>🤖</i><b>AI 新聞編輯台</b><p>AI 每天找新聞、到官方核對、整理重點，最後由真人審核才上線；每則文章都能用 AI 語音朗讀。</p><em>看我們怎麼做 ›</em></a></div>
+ ${bizHome()}
  <h2 class="hh">實用資訊<small>長期用得到，每則附出處</small></h2><div class="hg3 hg3w">${late.map(i=>card(i)).join('')}</div>
  ${sec('各地景點・展覽','開放時間、門票以官方公告為準','ev',ev,'hev',i=>/免費/.test(i.title+i.sum)?'<span class="hfree">免費</span>':'')}
  ${sec('地方好康・福利','金額、條件寫清楚，以主辦單位公告為準','deal',deal)}
@@ -803,7 +815,7 @@ function buildHome(){const H=$('#home');if(!H)return;
  <div class="hg4 hworks">${MYWORKS.map(w=>`<a class="hcard hwk" href="#p-partner"><img src="${esc(w.img)}" alt="" loading="lazy"><span class="htg">本站作品</span><div class="ht">${esc(w.t)}</div><div class="hmeta">${esc(w.m)}</div></a>`).join('')}<a class="hcard hwk hcta" href="#p-partner"><div class="hctain"><b>想拍商品或形象影片？</b><span>從腳本、拍攝到剪接一次完成</span><em>看合作方式 ›</em></div></a></div>`;
  const n=$('#nlp');if(n)$('#nlpslot').replaceWith(n);{const ids=[...new Set([...H.querySelectorAll('[data-aid]')].map(e=>e.dataset.aid))],hs=ids.map(by).filter(Boolean),V={n:hs.length,s:new Set(hs.flatMap(i=>(i.src||[]).map(x=>x[0]))).size,r:new Set(hs.map(i=>i.rg).filter(r=>r&&r!=='全國')).size,p:hs.filter(i=>i.img).length};H.querySelectorAll('.aistat b[data-k]').forEach(b=>b.dataset.n=V[b.dataset.k])}document.querySelectorAll('.aistat b[data-n]').forEach(b=>{const t=+b.dataset.n;let k=0;const st=()=>{k+=Math.max(1,Math.ceil(t/25));b.textContent=Math.min(k,t);if(k<t)requestAnimationFrame(st)};st()});
  H.onclick=e=>{if(e.target.closest('.cnav,.cdots'))return;const c=e.target.closest('[data-aid]');if(c)openArticle(c.dataset.aid)};
- const CR=$('#hcar');if(CR&&CR.querySelectorAll('.cslide').length>1){const S=[...CR.querySelectorAll('.cslide')],D=[...CR.querySelectorAll('.cdots span')];let k=0,tm;
+ bizCar();const CR=$('#hcar');if(CR&&CR.querySelectorAll('.cslide').length>1){const S=[...CR.querySelectorAll('.cslide')],D=[...CR.querySelectorAll('.cdots span')];let k=0,tm;
   const go=n=>{k=(n+S.length)%S.length;S.forEach((s,j)=>s.classList.toggle('on',j===k));D.forEach((d,j)=>d.classList.toggle('on',j===k))};
   const auto=()=>{clearInterval(tm);tm=setInterval(()=>go(k+1),5000)};
   CR.querySelector('.cp').onclick=()=>{go(k-1);auto()};CR.querySelector('.cn').onclick=()=>{go(k+1);auto()};
