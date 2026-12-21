@@ -139,6 +139,9 @@ used=set(re.findall(r"[\w\-]+\.jpg",t))|{b['img'] for b in biz if b.get('img')}|
 for f in os.listdir(os.path.join(D,'images')):
     if f in used:shutil.copy(os.path.join(D,'images',f),out)
 open(os.path.join(out,'.nojekyll'),'w').close()
+# 站內影片與播放器（Claude 2026-12-21）：static/ 原樣複製，影片放 static/video/，播放器 static/player/dc-player.js
+st=os.path.join(D,'static')
+if os.path.isdir(st):shutil.copytree(st,out,dirs_exist_ok=True)
 # AI 主播預覽頁（Claude建 2026-12-17）：同一批新聞，照片沿用首頁同一份
 ap=os.path.join(D,'anchor_template.html')
 if os.path.exists(ap):
