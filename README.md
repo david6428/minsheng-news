@@ -13,3 +13,9 @@
 - 發布步驟：`python3 build.py` → 把 `site/` 全部內容覆蓋到 gh-pages 分支根目錄 → push gh-pages。
 - 每則新聞會產生單篇頁 `a/<id>.html`，sitemap.xml 自動列出；Google Search Console 已用 `google0f2b3e1f7e34f48c.html` 驗證（李導的 Google 帳號），**這個檔不要刪**。
 - 回滾：gh-pages 退回前一個 commit 即可（2026-12-21 前的版本是 46dc101）。
+
+## GEO（讓 AI 搜尋找得到、會引用）— Claude 2026-12-25
+- build 自動產生：robots.txt（逐一列出歡迎的 AI 爬蟲）、sitemap.xml（含圖片）、llms.txt、llms-full.txt、每則 a/<id>.md（Markdown 版）、IndexNow 金鑰檔 <key>.txt。
+- 單篇頁加：麵包屑結構化資料、地點（有地址的）、robots max-snippet、article 發布/更新時間。全部在 <head>，版面不動。
+- 內容更新日期看 data/config.json 的 `updated`（rotate 換稿時自動改成當天），不再每次 build 就變今天。
+- 推上 gh-pages 後到 1 號跑 IndexNow 通知 Bing（見共用技能 site-geo）。

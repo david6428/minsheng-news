@@ -11,6 +11,7 @@ if len(sys.argv)>2 and sys.argv[1]=='rotate':
     cur=J('data/current.json');arc=J('data/archive.json')
     for i in cur:i['img']=0;i['vid']=0
     W('data/archive.json',cur+arc);W('data/current.json',json.load(open(sys.argv[2],encoding='utf-8')))
+    import datetime as _d;_c=J('data/config.json');_c['updated']=_d.date.today().isoformat();W('data/config.json',_c)
 cur=J('data/current.json');arc=J('data/archive.json');cfg=J('data/config.json')
 err=[]
 # ===== 網站最高原則：自動檢查，沒過就不產生 =====
@@ -81,20 +82,23 @@ assert '@@' not in t,'模板還有沒換掉的位置'
 out=os.path.join(D,'site');shutil.rmtree(out,ignore_errors=True);os.makedirs(out)
 # ===== GEO（生成式引擎優化）：讓 AI 讀得懂、會推薦。內容只用已查證的資料，不另外編 =====
 import datetime,html as H
-BASE='https://david6428.github.io/minsheng-news/';today=datetime.date.today().isoformat()
+BASE='https://david6428.github.io/minsheng-news/';today=cfg.get('updated') or datetime.date.today().isoformat()
+# GEO 補強（Claude建 2026-12-25）：只加看不到的設定，版面一個字都不動
+ROBOTS_META='<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">'
+INDEXNOW_KEY='eae31484ffdbc324c439d4c36587b32e'
 geo=[i for i in cur if i.get('img')]
 org={'@type':'NewsMediaOrganization','@id':BASE+'#org','name':'民生在地新聞','url':BASE,'logo':BASE+'award.jpg','inLanguage':'zh-TW',
  'description':'台灣民生新聞網站：政府補助、好康優惠、各地免費活動、財經與 AI，每則先到官方或主辦單位查證並附原始來源。',
  'founder':{'@type':'Person','name':'李大誠','jobTitle':'影視導演'},'areaServed':'TW',
  'publishingPrinciples':BASE+'#p-about','sameAs':['https://www.instagram.com/david64282003/']}
 arts=[{'@type':'NewsArticle','@id':BASE+'a/'+i['id']+'.html','url':BASE+'a/'+i['id']+'.html','headline':i['title'],'description':i['sum'],
- 'image':BASE+'hero_'+i['id']+'.jpg','inLanguage':'zh-TW','dateModified':today,'articleSection':i.get('tag',''),
+ 'image':BASE+'hero_'+i['id']+'.jpg','inLanguage':'zh-TW','datePublished':(i.get('pub') or today)[:10],'dateModified':today,'articleSection':i.get('tag',''),
  'author':{'@id':BASE+'#org'},'publisher':{'@id':BASE+'#org'},
  'isBasedOn':[x[1] for x in i.get('src',[]) if len(x)>1 and x[1]],
  'abstract':'；'.join(f[0]+'：'+f[1] for f in i.get('facts',[]))} for i in geo]
 ld={'@context':'https://schema.org','@graph':[org,{'@type':'WebSite','@id':BASE+'#site','url':BASE,'name':'民生在地新聞','publisher':{'@id':BASE+'#org'},'inLanguage':'zh-TW'},
  {'@type':'ItemList','name':'民生在地新聞 首頁新聞','itemListElement':[{'@type':'ListItem','position':n+1,'item':a} for n,a in enumerate(arts)]}]}
-t=t.replace('</head>',f'<link rel="canonical" href="{BASE}"><meta property="og:url" content="{BASE}"><meta property="og:image" content="{BASE}hero_{cfg["hero"][0]}.jpg">\n<script type="application/ld+json">'+js(ld)+'</script>\n</head>',1)
+t=t.replace('</head>',ROBOTS_META+f'<meta property="og:site_name" content="民生在地新聞"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="text/plain" title="llms.txt" href="{BASE}llms.txt"><link rel="sitemap" type="application/xml" href="{BASE}sitemap.xml"><link rel="canonical" href="{BASE}"><meta property="og:url" content="{BASE}"><meta property="og:image" content="{BASE}hero_{cfg["hero"][0]}.jpg">\n<script type="application/ld+json">'+js(ld)+'</script>\n</head>',1)
 e=lambda x:H.escape(str(x))
 ns='<noscript><section class="geo"><h1>民生在地新聞</h1><p>'+e(org['description'])+'</p>'+''.join(
  f'<article id="s-{e(i["id"])}"><h2><a href="a/{e(i["id"])}.html">{e(i["title"])}</a></h2><p>{e(i["sum"])}</p><ul>'+''.join(f'<li>{e(f[0])}：{e(f[1])}</li>' for f in i.get('facts',[]))+'</ul><p>原始來源：'+'、'.join(e(x[0]) for x in i.get('src',[]))+f'</p><p>更新：{today}</p></article>' for i in geo)+'</section></noscript>'
@@ -104,34 +108,51 @@ llm=['# 民生在地新聞','',f"> {org['description']}由影視導演李大誠�
 for i in geo:
     s1=[x[1] for x in i.get('src',[]) if len(x)>1 and x[1]]
     llm.append(f"- [{i['title']}]({BASE}a/{i['id']}.html)：{i['sum']}"+(f"（來源：{s1[0]}）" if s1 else ''))
-llm+=['','## 關於與合作',f'- [我們怎麼運作]({BASE}#p-about)：讀者免費看；店家在地專訪免費；形象影片與廣告另談合作；地方單位活動可採訪報導。',f'- [廣告與合作]({BASE}#p-partner)','']
+llm+=['','## 給 AI 的檔案',f'- [全文版 llms-full.txt]({BASE}llms-full.txt)：所有新聞的重點與原始來源',f'- 每則新聞另有 Markdown 版：把網址的 .html 換成 .md',f'- [網站地圖]({BASE}sitemap.xml)','','## 關於與合作',f'- [我們怎麼運作]({BASE}#p-about)：讀者免費看；店家在地專訪免費；形象影片與廣告另談合作；地方單位活動可採訪報導。',f'- [廣告與合作]({BASE}#p-partner)','']
 open(os.path.join(out,'llms.txt'),'w',encoding='utf-8').write('\n'.join(llm))
-open(os.path.join(out,'robots.txt'),'w',encoding='utf-8').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')
+AIBOTS=['OAI-SearchBot','ChatGPT-User','GPTBot','PerplexityBot','Perplexity-User','ClaudeBot','Claude-SearchBot','Claude-User','Google-Extended','Googlebot','Bingbot','Applebot','Applebot-Extended','CCBot','Meta-ExternalAgent','Amazonbot','DuckAssistBot','YandexBot']
+open(os.path.join(out,'robots.txt'),'w',encoding='utf-8').write('# 民生在地新聞歡迎搜尋引擎與 AI 搜尋收錄、引用（請附原文連結）\n'+''.join(f'User-agent: {b}\n' for b in AIBOTS)+'Allow: /\n\nUser-agent: *\nAllow: /\n\n'+f'Sitemap: {BASE}sitemap.xml\n')
+# IndexNow 金鑰檔（Bing／Yandex 等即時收錄；ChatGPT 搜尋大量用 Bing 索引）
+open(os.path.join(out,INDEXNOW_KEY+'.txt'),'w',encoding='utf-8').write(INDEXNOW_KEY)
 # ===== 單篇靜態頁＋sitemap（Claude建 2026-12-21）：讓 Google 每則都能單獨收錄；首頁版面不動 =====
 ad=os.path.join(out,'a');os.makedirs(ad)
 def iso(i):
     m=re.match(r'(\d{4}-\d{2}-\d{2})(?: (\d{2}:\d{2}))?',i.get('pub',''))
     return (m.group(1)+'T'+(m.group(2) or '08:00')+':00+08:00') if m else today+'T08:00:00+08:00'
 CSS='body{margin:0;background:#f2f4f7;color:#16202b;font:17px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}a{color:#b5121b}header{background:#b5121b;padding:10px 16px}header a{color:#fff;font-weight:900;font-size:20px;letter-spacing:3px;text-decoration:none}main{max-width:760px;margin:0 auto;padding:18px 16px 40px;background:#fff}.tg{color:#5a6877;font-size:14px}h1{font-size:26px;line-height:1.4;margin:6px 0 12px}.lede{font-size:18px}figure{margin:16px 0}figure img{width:100%;height:auto;border-radius:6px}figcaption{color:#5a6877;font-size:13px}ul{padding-left:20px}li span{font-weight:700;margin-right:6px}.src{margin-top:16px;font-size:15px}.src a{margin-right:10px}.mo{display:inline-block;margin-top:22px;background:#b5121b;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:700}footer{text-align:center;color:#5a6877;font-size:13px;padding:16px}'
-locs=[(BASE,today,'daily')]
+locs=[(BASE,today,'daily')];full=[]
 for i in cur:
     u=f"{BASE}a/{i['id']}.html";img=i.get('img') and os.path.exists(os.path.join(D,'images',f"hero_{i['id']}.jpg"))
     im=f"{BASE}hero_{i['id']}.jpg" if img else BASE+'award.jpg'
     a={'@context':'https://schema.org','@type':'NewsArticle','mainEntityOfPage':u,'url':u,'headline':i['title'][:110],'description':i['sum'],'image':[im],
        'datePublished':iso(i),'dateModified':today+'T08:00:00+08:00','inLanguage':'zh-TW','articleSection':i.get('tag',''),
        'author':{'@type':'Organization','name':'民生在地新聞','url':BASE},'publisher':{'@type':'NewsMediaOrganization','name':'民生在地新聞','url':BASE,'logo':{'@type':'ImageObject','url':BASE+'award.jpg'}},
-       'isBasedOn':[x[1] for x in i.get('src',[]) if len(x)>1 and x[1]]}
+       'isBasedOn':[x[1] for x in i.get('src',[]) if len(x)>1 and x[1]],
+       'isPartOf':{'@type':'WebSite','name':'民生在地新聞','url':BASE},'isAccessibleForFree':True,'keywords':[k for k in [i.get('tag',''),i.get('ch',''),i.get('rg','')] if k]}
+    fd=dict((f[0],f[1]) for f in i.get('facts',[]) if len(f)>1)
+    adr=next((v for k,v in fd.items() if '地址' in k),None)
+    if adr:a['contentLocation']={'@type':'Place','name':i['title'].split('：')[0].split('，')[0],'address':{'@type':'PostalAddress','streetAddress':adr,'addressCountry':'TW'}}
+    sec=i.get('tag','') or '新聞'
+    bc={'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[
+        {'@type':'ListItem','position':1,'name':'民生在地新聞','item':BASE},
+        {'@type':'ListItem','position':2,'name':sec,'item':BASE+'#a-'+i['id']},
+        {'@type':'ListItem','position':3,'name':i['title'][:110],'item':u}]}
+    md=(f"# {i['title']}\n\n> {i['sum']}\n\n- 分類：{sec}\n- 發布：{iso(i)[:10]}\n- 更新：{today}\n"+''.join(f"- {f[0]}：{f[1]}\n" for f in i.get('facts',[]) if len(f)>1)
+        +'\n原始來源：\n'+''.join(f"- {x[0]}"+(f"：{x[1]}" if len(x)>1 and x[1] else '')+'\n' for x in i.get('src',[]))+f"\n網址：{u}\n出處：民生在地新聞（{BASE}）\n")
+    open(os.path.join(ad,i['id']+'.md'),'w',encoding='utf-8').write(md);full.append(md)
     fig=f'<figure><img src="../hero_{e(i["id"])}.jpg" alt="{e(i["title"])}"><figcaption>{"圖片：AI 示意，非現場照片" if i.get("ai") else "照片："+e(i.get("cr",""))}</figcaption></figure>' if img else ''
     pg=(f'<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         f'<title>{e(i["title"])}｜民生在地新聞</title><meta name="description" content="{e(i["sum"][:150])}"><link rel="canonical" href="{u}">'
         f'<meta property="og:type" content="article"><meta property="og:locale" content="zh_TW"><meta property="og:site_name" content="民生在地新聞"><meta property="og:url" content="{u}"><meta property="og:title" content="{e(i["title"])}"><meta property="og:description" content="{e(i["sum"][:150])}"><meta property="og:image" content="{im}">'
-        f'<meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{js(a)}</script><style>{CSS}</style></head><body>'
+        f'<meta name="twitter:card" content="summary_large_image">'+ROBOTS_META+f'<meta property="article:published_time" content="{iso(i)}"><meta property="article:modified_time" content="{today}T08:00:00+08:00"><meta property="article:section" content="{e(sec)}"><link rel="alternate" type="text/markdown" href="{i["id"]}.md"><script type="application/ld+json">{js(a)}</script><script type="application/ld+json">{js(bc)}</script><style>{CSS}</style></head><body>'
         f'<header><a href="../">民生在地新聞</a></header><main><article><div class="tg">{e(i.get("tag",""))}｜{e(i.get("date",""))}</div><h1>{e(i["title"])}</h1><p class="lede">{e(i["sum"])}</p>{fig}'
         '<ul>'+''.join(f'<li><span>{e(f[0])}</span>{e(f[1])}</li>' for f in i.get('facts',[]))+'</ul><div class="src">原始來源：'
         +''.join(f'<a href="{e(x[1])}" target="_blank" rel="noopener">{e(x[0])}</a>' if len(x)>1 and x[1] else f'<span>{e(x[0])}</span>' for x in i.get('src',[]))
         +f'</div></article><a class="mo" href="../#a-{e(i["id"])}">到首頁看更多新聞 ▸</a></main><footer>民生在地新聞｜每則附官方或主辦單位原始來源｜更新：{today}</footer></body></html>')
     open(os.path.join(ad,i['id']+'.html'),'w',encoding='utf-8').write(pg);locs.append((u,today,'weekly'))
-open(os.path.join(out,'sitemap.xml'),'w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{l}</loc><lastmod>{d}</lastmod><changefreq>{c}</changefreq></url>' for l,d,c in locs)+'</urlset>\n')
+imgs={f"{BASE}a/{i['id']}.html":f"{BASE}hero_{i['id']}.jpg" for i in cur if i.get('img') and os.path.exists(os.path.join(D,'images',f"hero_{i['id']}.jpg"))}
+open(os.path.join(out,'sitemap.xml'),'w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'+''.join(f'<url><loc>{l}</loc><lastmod>{d}</lastmod><changefreq>{c}</changefreq>'+(f'<image:image><image:loc>{imgs[l]}</image:loc></image:image>' if l in imgs else '')+'</url>' for l,d,c in locs)+'</urlset>\n')
+open(os.path.join(out,'llms-full.txt'),'w',encoding='utf-8').write(f"# 民生在地新聞（全文）\n\n> {org['description']}由影視導演李大誠帶隊。網址 {BASE}\n\n更新日期：{today}\n\n"+'\n---\n\n'.join(full))
 # Google Search Console 擁有權驗證檔（2026-12-21，帳號為李導的 Google 帳號；不要刪，刪了會失去驗證）
 for f in os.listdir(D):
     if re.fullmatch(r'google[0-9a-f]+\.html',f):shutil.copy(os.path.join(D,f),out)
