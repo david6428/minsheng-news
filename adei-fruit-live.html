@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>阿德的水果直播＋抖音｜一頁看懂</title>
+<!-- Gemini 2.5-flash 初版（2026-12-29），Claude 修改驗收｜Claude建 -->
+<style>
+:root{color-scheme:light;--card-bg:#fff;--text-main:#2C3E50;--text-muted:#596573;--accent-mango:#F39C12;--accent-green:#27AE60;--border-color:#E2E8F0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(135deg,#FFF3E0 0%,#E8F5E9 50%,#FCE4EC 100%);background-attachment:fixed;color:var(--text-main);line-height:1.7;font-size:17px;padding:14px}
+.container{width:100%;max-width:760px;margin:0 auto}
+.card{background:var(--card-bg);border-radius:20px;padding:22px 18px;margin-bottom:18px;box-shadow:0 10px 25px rgba(0,0,0,.06)}
+.section-title{font-size:22px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:10px;color:#1A252C}
+.step-num{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;background:linear-gradient(135deg,#F39C12,#F06292);color:#fff;border-radius:50%;font-size:18px;font-weight:800;flex-shrink:0}
+.badge{display:inline-block;font-size:14px;padding:3px 12px;border-radius:20px;font-weight:700;white-space:nowrap}
+.badge.tested{background:#E8F5E9;color:#1E8449;border:1px solid #A3E4D7}
+.badge.dev{background:#F1F2F6;color:#636e7b;border:1px solid #DCDDE1}
+.btn-call{display:block;width:100%;background:linear-gradient(135deg,#27AE60,#2ECC71);color:#fff;text-align:center;padding:15px;border-radius:16px;font-size:20px;font-weight:800;text-decoration:none;box-shadow:0 6px 20px rgba(39,174,96,.3)}
+.hero-card{text-align:center;background:linear-gradient(180deg,#FFFFFF 0%,#FFF8EC 100%)}
+.hero-emoji{font-size:54px;line-height:1.2}
+.hero-card h1{font-size:28px;color:#D35400;margin:4px 0 8px;font-weight:900;line-height:1.35}
+.hero-card p{font-size:17px;color:var(--text-muted);margin-bottom:18px}
+.live-preview{background:#111827;border-radius:16px;padding:8px;margin-bottom:14px}
+.live-preview img{width:100%;height:auto;border-radius:10px;display:block}
+.tags-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tag-item{background:#FFF8EC;border:1px solid #F8D9A8;padding:5px 10px;border-radius:8px;font-size:15px;color:#7a4b12}
+.note{font-size:15px;color:var(--text-muted);background:#F8F9FA;padding:12px;border-radius:10px;border-left:4px solid var(--accent-mango);margin-bottom:12px}
+.steps{display:flex;flex-direction:column;gap:0;margin-bottom:14px}
+.step-box{background:#FAFAFA;border:1px solid var(--border-color);padding:14px 16px;border-radius:12px}
+.step-box h3{font-size:19px;margin-bottom:2px;color:#2D3748}
+.step-box b{color:#C2185B;font-size:22px}
+.arrow{text-align:center;color:#F39C12;font-size:22px;line-height:1.4}
+.warning-box{background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;padding:13px;border-radius:12px;font-size:16px;margin-bottom:12px}
+.shorts-grid{display:flex;flex-direction:column;gap:12px;margin-bottom:14px}
+.short-card{background:#FAFAFA;border:1px solid var(--border-color);padding:14px;border-radius:12px;display:flex;gap:14px;align-items:flex-start}
+.short-emoji{font-size:36px;line-height:1}
+.short-content h3{font-size:18px;margin-bottom:2px;color:#2D3748}
+.short-content p{font-size:16px;color:var(--text-muted)}
+.status-line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px dashed var(--border-color);font-size:16px}
+.rules-card{background:#FEF3C7;border:1px solid #F59E0B}
+.rules-card .section-title{color:#B45309}
+.rules-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.rules-list li{position:relative;padding-left:22px;color:#7c2d12;font-weight:600}
+.rules-list li::before{content:"⚠";position:absolute;left:0;color:#D97706}
+.cost-row{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border-color)}
+.cost-row .ico{font-size:28px;line-height:1.2}
+.cost-row h3{font-size:17px}
+.cost-row p{font-size:16px;color:var(--text-muted)}
+.cost-footer{font-weight:800;color:#D35400;text-align:center;font-size:18px;padding:12px 0 0}
+.prep-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.prep-list li{font-size:16px;background:#F1F8F2;border-radius:10px;padding:8px 10px;display:flex;gap:6px}
+.prep-list li.wide{grid-column:1/-1}
+.prep-list li::before{content:"✓";color:var(--accent-green);font-weight:900}
+.footer{text-align:center;padding:10px 0 34px;color:var(--text-muted);font-size:15px}
+.footer a{color:var(--text-muted)}
+@media(min-width:620px){.shorts-grid{flex-direction:row}.short-card{flex-direction:column;flex:1}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="card hero-card">
+  <div class="hero-emoji">🥭🍑🍈</div>
+  <h1>阿德的水果直播＋抖音</h1>
+  <p>一頁看懂：畫面長怎樣、觀眾怎麼下單、短片怎麼拍、你要準備什麼</p>
+  <a href="tel:+886916681299" class="btn-call">📞 打給李導</a>
+</div>
+
+<div class="card">
+  <h2 class="section-title"><span class="step-num">1</span>直播畫面長這樣</h2>
+  <div class="live-preview"><img src="adei-fruit-live-img/card.png" alt="直播商品卡實際畫面：左下商品卡，右上下單通知" width="1200" height="675"></div>
+  <div class="tags-row">
+    <span class="tag-item">左下：品名、產地、直播價</span>
+    <span class="tag-item">右上：有人下單就跳通知</span>
+    <span class="tag-item">自動算已售幾件</span>
+  </div>
+  <p class="note">這是實測畫面，背景會換成你的鏡頭。品種和價格等你給資料後換上；還沒定價時顯示「直播公布」，不會出現假價錢。</p>
+  <span class="badge tested">已實測</span>
+</div>
+
+<div class="card">
+  <h2 class="section-title"><span class="step-num">2</span>觀眾怎麼下單</h2>
+  <div class="steps">
+    <div class="step-box"><h3>① 看編號</h3><p>每樣水果一個編號，例如 <b>F1</b> 芭樂、<b>F2</b> 水蜜桃</p></div>
+    <div class="arrow">▼</div>
+    <div class="step-box"><h3>② 留言下單</h3><p>要 3 件水蜜桃就留 <b>F2+3</b>，要 1 件留 <b>+1</b></p></div>
+    <div class="arrow">▼</div>
+    <div class="step-box"><h3>③ 自動統計</h3><p>系統算好每樣賣幾件、幾個人下單，訂單表一鍵下載</p></div>
+  </div>
+  <div class="warning-box">💡 抖音沒有開放官方讀直播留言，所以留言由助理每分鐘貼進系統統計；或請觀眾留言後填 LINE 表單，收地址和付款。</div>
+  <span class="badge tested">已實測</span>
+</div>
+
+<div class="card">
+  <h2 class="section-title"><span class="step-num">3</span>抖音短片三種拍法</h2>
+  <div class="shorts-grid">
+    <div class="short-card"><div class="short-emoji">🔪</div><div class="short-content"><h3>一刀切開</h3><p>開頭 3 秒直接切開，給果肉特寫；最後一句叫大家來直播搶</p></div></div>
+    <div class="short-card"><div class="short-emoji">😋</div><div class="short-content"><h3>試吃反應</h3><p>咬下去的表情和聲音是重點；講一句甜度或口感</p></div></div>
+    <div class="short-card"><div class="short-emoji">🌳</div><div class="short-content"><h3>產地現場</h3><p>果園、採收、裝箱；讓人看到自己種、新鮮直送</p></div></div>
+  </div>
+  <div class="status-line"><span>你丟照片影片，每晚自動寫好 3 支腳本＋貼文草稿</span><span class="badge tested">已實測</span></div>
+  <div class="status-line"><span>自動剪成片、直播精華自動剪片</span><span class="badge dev">開發中</span></div>
+</div>
+
+<div class="card rules-card">
+  <h2 class="section-title"><span class="step-num">4</span>平台規定（一定要知道）</h2>
+  <ul class="rules-list">
+    <li>抖音（TikTok）購物直播不准用 AI 聲音或預錄聲音，主播要真人現場講。</li>
+    <li>抖音帳號你自己開、自己登入、自己發；我們不代開、不代登入。</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2 class="section-title"><span class="step-num">5</span>大約要花多少</h2>
+  <div class="cost-row"><div class="ico">💻</div><div><h3>系統：用免費工具做</h3><p>直播商品卡、留言統計、腳本草稿，不用另外買軟體</p></div></div>
+  <div class="cost-row"><div class="ico">📱</div><div><h3>開播設備：家裡有就不用買</h3><p>一支手機＋手機架＋補光燈</p></div></div>
+  <p class="cost-footer">合作方式和費用，直接打給李導談</p>
+</div>
+
+<div class="card">
+  <h2 class="section-title"><span class="step-num">6</span>你要準備什麼</h2>
+  <ul class="prep-list">
+    <li>品種</li>
+    <li>規格（幾斤一箱）</li>
+    <li>直播價</li>
+    <li>可以賣的數量</li>
+    <li>產季（幾月到幾月）</li>
+    <li>出貨方式</li>
+    <li class="wide">果園和水果的照片、影片（手機拍就可以）</li>
+  </ul>
+</div>
+
+<a href="tel:+886916681299" class="btn-call">📞 有問題打給李導 0916-681-299</a>
+
+<div class="footer"><p><a href="./">民生在地新聞</a> 製作</p></div>
+
+</div>
+</body>
+</html>
