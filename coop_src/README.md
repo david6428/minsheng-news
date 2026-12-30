@@ -5,6 +5,7 @@
 
 ## 怎麼改
 - 內容與照片都在 `tools/build_coop.py` 上方的 MODES、PHOTO。加一種合作模式＝加一筆。
+- 照片只准用《李導作品目錄_20261230_Claude建》A、B 類「可公開＝是」（目前 B1-01 咖啡機、B2-01 紅桃傳奇 momo）；其他模式用文字卡，李導確認更多作品再換。
 - 內容只寫李導講過的合作方式（每筆 src 寫來源日期）；照片只用 PHOTO 表（李導作品照對照表），同一張不用在兩個模式；作品目錄更新後，案例照片從目錄換。
 - 產生：`python3 tools/build_coop.py site` → 把 `site/coop/` 放進 gh-pages 根目錄 `coop/`。
 - 公開網址：https://david6428.github.io/minsheng-news/coop/
