@@ -417,6 +417,7 @@ body:not(.pg) main.lay{background:#fff;max-width:1280px}
 .edr>div{margin-bottom:24px}.edad{position:relative;display:block;border:1px solid #e6e6e6;background:#fff}.edad:before{content:"廣告";position:absolute;right:4px;top:2px;font-size:10px;color:#999;z-index:2;background:#fff;padding:0 3px}.edad img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}.edad div{padding:10px 12px}.edad b{display:block;font-size:16px;color:#222}.edad span{font-size:13.5px;color:#555;line-height:1.6}.edad em{display:block;font-style:normal;color:#c8102e;font-weight:700;font-size:14px;margin-top:4px}.edad small{display:block;font-size:11px;color:#999;margin-top:4px}
 .edr ul{list-style:none;padding:0;margin:0}.edr li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #eee;font-size:14.5px}.edr li em{font-style:normal;color:#c8102e;white-space:nowrap;font-size:13px}.edr .more{display:block;text-align:right;font-size:13px;color:#888;margin-top:6px}
 #home .aisw.rot{background:#fff;border:1px solid #e6e6e6;min-height:170px}#home .aisw.rot .aic{border:0;border-top:3px solid #c8102e;background:none}#home .aisw.rot .aic b{color:#222}#home .aisw.rot .aic em{color:#c8102e}#home .aidots span.on{background:#c8102e}
+.wad .ws{display:none;color:inherit}.wad .ws.on{display:block}.wad .wdots{display:flex;justify-content:center;gap:6px;padding:0 0 10px}.wad .wdots span{width:8px;height:8px;border-radius:50%;background:#ccc;cursor:pointer}.wad .wdots span.on{background:#c8102e}
 .edw{display:grid;grid-template-columns:1fr 1fr;gap:12px}.edw a{display:block;color:#222}.edw img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.edw b{display:block;font-size:14.5px;font-weight:600;line-height:1.45;margin-top:6px}.edw span{font-size:12.5px;color:#888}
 footer.ft{background:#f4f4f4!important;color:#444!important;border-top:3px solid #c8102e}footer.ft *{color:#444!important}footer.ft .fcat a:hover{color:#c8102e!important}
 body.dark .ub,body.dark .mh,body.dark header,body.dark main.lay,body.dark .tick.tick2,body.dark #home .hcar,body.dark .edad,body.dark #home .aisw.rot,body.dark .mh .mbn{background:#16191d!important}body.dark .edbox,body.dark .tick,body.dark footer.ft{background:#1f2328!important}
@@ -619,12 +620,16 @@ const SLOT_NAME={top:['頁首橫幅','970×90，手機 320×100'],side:['側欄�
 const slotAd=k=>AD_LIST.filter(a=>a.paid===true&&a.slot===k&&(!a.until||a.until>=today0));
 let slotN={};
 /* 沒有付費廣告時，版位放本站自家服務與作品（真的內容、真的能點），不放招租或空格 */
-const HOUSE=[{h:'金獎導演團隊，幫你拍商品與形象影片',p:'從腳本、拍攝到剪接一次完成',cta:'看合作方式 ▸',go:'#p-partner',img:'house_1.jpg',cr:'示意地點：西門町　圖／Wikimedia Commons CC BY-SA 3.0'}]; // 全站只放這一則自家廣告，只在側欄
+/* 12/30 李導：這格當成廠商付費廣告，輪播李導本人作品的真實畫面（來源：雲端「影音作品」資料夾），不寫本站作品、不放街景 */
+const WORKAD=[{img:'work_w1.jpg',t:'卡羅萊 香氛形象廣告',m:'金獎導演團隊實拍作品'},{img:'work_w2.jpg',t:'鑄鐵鍋 料理廣告影片',m:'金獎導演團隊實拍作品'},{img:'work_w3.jpg',t:'烏魚子 商品形象影片',m:'金獎導演團隊實拍作品'},{img:'work_w4.jpg',t:'牛奶 商品廣告',m:'金獎導演團隊實拍作品'},{img:'work_w5.jpg',t:'momo 購物台｜防曬法寶',m:'金獎導演團隊實拍作品'},{img:'work_w6.jpg',t:'momo 購物台｜扭轉乾坤轉運錶',m:'金獎導演團隊實拍作品'},{img:'work_w7.jpg',t:'皮件手工 30 秒廣告',m:'金獎導演團隊實拍作品'}];
+const HOUSE=WORKAD.map(w=>({h:w.t,p:w.m,cta:'想拍同款？看合作方式 ▸',go:'#p-partner',img:w.img}));
+function workAdHTML(list){if(!list.length)return '';return `<div class="edad wad" id="wad">${list.map((w,n)=>`<a class="ws${n?'':' on'}" href="#p-partner"><img src="${esc(w.img)}" alt="${esc(w.t)}"${n?' loading="lazy"':''}><div><b>${esc(w.t)}</b><span>${esc(w.m)}</span><em>想拍同款？看合作方式 ▸</em></div></a>`).join('')}${list.length>1?`<div class="wdots">${list.map((w,n)=>`<span data-i="${n}"${n?'':' class="on"'}></span>`).join('')}</div>`:''}</div>`}
+function startWorkAd(el){if(!el)return;const S=[...el.querySelectorAll('.ws')],D=[...el.querySelectorAll('.wdots span')];if(S.length<2)return;let k=0,tm;const go=n=>{k=(n+S.length)%S.length;S.forEach((x,j)=>x.classList.toggle('on',j===k));D.forEach((x,j)=>x.classList.toggle('on',j===k))};const auto=()=>{clearInterval(tm);tm=setInterval(()=>go(k+1),5000)};D.forEach((d,j)=>d.onclick=e=>{e.preventDefault();e.stopPropagation();go(j);auto()});auto()}
 const HOUSE_START={top:0,side:1,feed:2,article:0,pop:0};
 function fillSlots(root){(root||document).querySelectorAll('.adslot:not([data-done])').forEach(el=>{const k=el.dataset.slot,L=slotAd(k);el.dataset.done=1;
  if(L.length){const a=L[(slotN[k]=(slotN[k]||0)+1)%L.length];el.innerHTML=`${a.poster?`<img src="${esc(a.poster)}" alt="">`:''}<span class="pl">${a.video?'▶ 點了才播':esc(a.by||'')}</span>`;el.onclick=()=>a.video?openAd(a):(a.url&&window.open(a.url,'_blank','noopener'))}
  else{let n=(HOUSE_START[k]||0)+(slotN[k]=(slotN[k]||0)+1)-1;let h=HOUSE[n%HOUSE.length];if(h.work!=null&&!WORKS[h.work])h=HOUSE[0];el.classList.add('house');
-  el.innerHTML=`${h.img?`<img src="${esc(h.img)}" alt="">`:''}<div class="hin"><span class="htag">本站服務</span><b>${esc(h.h)}</b><span>${esc(h.p)}</span><em>${esc(h.cta)}</em>${h.cr?`<small class="phcr">${esc(h.cr)}</small>`:''}</div>`;
+  el.innerHTML=`${h.img?`<img src="${esc(h.img)}" alt="">`:''}<div class="hin"><b>${esc(h.h)}</b><span>${esc(h.p)}</span><em>${esc(h.cta)}</em>${h.cr?`<small class="phcr">${esc(h.cr)}</small>`:''}</div>`;
   el.onclick=e=>{if(h.work!=null)openAd(WORKS[h.work]);else location.hash=h.go}}})}
 /* 預覽示範用：讓李導看到廣告在輪播裡的樣子；正式版拿掉 */
 const PREVIEW_DEMO=false;
@@ -665,7 +670,7 @@ function buildStage(order){slides=[];let na=0;order.forEach((id,n)=>{slides.push
 if(PREVIEW_DEMO&&!slides.some(z=>z.type==='ad'))slides.splice(3,0,{type:'ad',ad:DEMO_AD});
 WORKS.forEach((w,n)=>slides.splice(Math.min(slides.length,2+n*4),0,{type:'ad',ad:w}));
 $('#stage').innerHTML=slides.map((s,k)=>{
- if(s.type==='ad'){const a=s.ad;return `<div class="slide ph adv" data-k="${k}"><div class="adbg">${a.poster?`<img src="${esc(a.poster)}" alt="">`:''}</div>${a.video?`<button class="play" data-ad="${k}" aria-label="播放影片">▶</button>`:''}<div class="cap"><span class="chip ad">${a.house?'本站作品':'贊助廣告'}</span><h1>${esc(a.title)}</h1><p>${esc(a.by)}</p>${a.video?`<button class="go" data-ad="${k}">點開看影片 ▸</button>`:`<a class="go" href="#p-partner">看合作方式 ▸</a>`}</div></div>`}
+ if(s.type==='ad'){const a=s.ad;return `<div class="slide ph adv" data-k="${k}"><div class="adbg">${a.poster?`<img src="${esc(a.poster)}" alt="">`:''}</div>${a.video?`<button class="play" data-ad="${k}" aria-label="播放影片">▶</button>`:''}<div class="cap"><span class="chip ad">廣告</span><h1>${esc(a.title)}</h1><p>${esc(a.by)}</p>${a.video?`<button class="go" data-ad="${k}">點開看影片 ▸</button>`:`<a class="go" href="#p-partner">看合作方式 ▸</a>`}</div></div>`}
  const i=by(s.id),c=CH[i.ch];
  const cap=`<div class="cap"><span class="chip ${c[1]}">${c[0]}｜${esc(i.tag)}</span><h1>${esc(i.title)}</h1><p>${esc(i.sum)}</p><button class="go" data-open="${i.id}">看全文與來源 ▸</button></div>`;
  if(!i.img&&!i.chart)return `<div class="slide txt ${c[1]}" data-k="${k}">${cap}</div>`;
@@ -840,7 +845,6 @@ TB.onclick=()=>{document.body.classList.toggle('dark');setT();try{localStorage.s
 applySite(SITE);
 
 /* ===== 12/15 首頁版面：用今天這輪的新聞自動排，不重複、只放有照片的；改版不改內容 ===== */
-const MYWORKS=[{img:'ad_momo.jpg',t:'紅桃傳奇 光透珍珠美顏棒',m:'momo 購物台商品影片'},{img:'award.jpg',t:'團隊以微電影獲全國青年提案競賽第一名',m:'勞動部指導'}];
 function buildHome(){const H=$('#home');if(!H)return;
  const pool=TODAY.filter(i=>i.img&&!i.vid);const used=new Set();
  const take=(f,n)=>{const r=[];for(const i of pool){if(r.length>=n)break;if(!used.has(i.id)&&f(i)){r.push(i);used.add(i.id)}}return r};
@@ -851,23 +855,23 @@ function buildHome(){const H=$('#home');if(!H)return;
  const L=(i,w)=>`<button class="edl" data-aid="${i.id}"><img src="hero_${i.id}.jpg" alt="" loading="lazy"><span><b>${esc(i.title)}</b><i>${esc(src(i))}・${esc(i.date)}</i></span></button>`;
  const N=(i,n)=>`<button class="edn" data-aid="${i.id}"><em>${n}</em><b>${esc(i.title)}</b></button>`;
  const box=(h,k,its)=>its.length?`<section class="edbox"><h2 class="edh">${h}${k&&PG[k]?`<a href="#p-${k}">更多 ›</a>`:''}</h2>${L(its[0])}${its.slice(1).map((i,n)=>N(i,n+2)).join('')}</section>`:'';
- const Hs=HOUSE[0];const BZ=BIZ.length?BIZ:[];
+ const BZ=BIZ.length?BIZ:[];
  H.innerHTML=`<div class="ed"><div class="edm">
  <div class="hcar" id="hcar"><div class="cs">${SL.map((i,n)=>`<button class="hcard cslide${n?'':' on'}" data-aid="${i.id}"><img src="hero_${i.id}.jpg" alt="" ${n?'loading="lazy"':''}><span class="htg">${esc(i.tag)}</span><div class="ht">${esc(i.title)}</div><div class="hsum">${esc(i.sum)}</div><div class="hmeta">${esc(src(i))}・${esc(i.date)}</div></button>`).join('')}</div>${SL.length>1?`<button class="cnav cp" aria-label="上一則">‹</button><button class="cnav cn" aria-label="下一則">›</button><div class="cdots">${SL.map((i,n)=>`<span data-k="${n}"${n?'':' class="on"'}></span>`).join('')}</div>`:''}</div>
  ${tiles.length?`<section class="edbox"><h2 class="edh">推薦<small>景點・展覽</small>${PG.ev?'<a href="#p-ev">更多 ›</a>':''}</h2><div class="edt6">${tiles.map(i=>`<button class="edt" data-aid="${i.id}"><img src="hero_${i.id}.jpg" alt="" loading="lazy"><b>${esc(i.title)}</b></button>`).join('')}</div></section>`:''}
  <div class="ed2">${box('民生焦點','min',mins)}${box('好康・補助','deal',deals)}</div>
  ${fins.length+more.length?`<section><h2 class="edh">更多新聞<small>財經・民生・在地</small></h2><div class="edg2">${[...fins,...more].map(i=>L(i)).join('')}</div></section>`:''}
- <div class="ed2" style="margin-top:12px"><section><h2 class="edh">AI 能幫你什麼</h2><div class="aisw rot" id="aisw"><a class="aic on" href="#b-onehour"><i>🕵️</i><b>一日員工</b><p>導演團隊進店當一天員工，找出每天最花時間的工作，看哪些能交給 AI，拍下前後差別。</p><em>看詳細 ›</em></a><a class="aic" href="#b-founder"><i>🎬</i><b>企業理念專訪</b><p>把老闆的創業故事和理念拍成專訪，放上民生在地新聞首頁。</p><em>看詳細 ›</em></a><a class="aic" href="#p-about"><i>🤖</i><b>AI 新聞編輯台</b><p>AI 每天找新聞、到官方核對、整理重點，最後由真人審核才上線；每則文章都能用 AI 語音朗讀。</p><em>看我們怎麼做 ›</em></a><div class="aidots"><span class="on"></span><span></span><span></span></div></div></section>
- <section><h2 class="edh">本站作品<a href="https://www.instagram.com/david64282003/" target="_blank" rel="noopener">更多 ›</a></h2><div class="edw">${MYWORKS.map(w=>`<a href="#p-about"><img src="${esc(w.img)}" alt="" loading="lazy"><b>${esc(w.t)}</b><span>${esc(w.m)}</span></a>`).join('')}</div></section></div>
+ <div style="margin-top:12px"><section><h2 class="edh">AI 能幫你什麼</h2><div class="aisw rot" id="aisw"><a class="aic on" href="#b-onehour"><i>🕵️</i><b>一日員工</b><p>導演團隊進店當一天員工，找出每天最花時間的工作，看哪些能交給 AI，拍下前後差別。</p><em>看詳細 ›</em></a><a class="aic" href="#b-founder"><i>🎬</i><b>企業理念專訪</b><p>把老闆的創業故事和理念拍成專訪，放上民生在地新聞首頁。</p><em>看詳細 ›</em></a><a class="aic" href="#p-about"><i>🤖</i><b>AI 新聞編輯台</b><p>AI 每天找新聞、到官方核對、整理重點，最後由真人審核才上線；每則文章都能用 AI 語音朗讀。</p><em>看我們怎麼做 ›</em></a><div class="aidots"><span class="on"></span><span></span><span></span></div></div></section>
+</div>
  </div><aside class="edr">
- ${Hs?`<div><a class="edad" href="${esc(Hs.go)}">${Hs.img?`<img src="${esc(Hs.img)}" alt="">`:''}<div><b>${esc(Hs.h)}</b><span>${esc(Hs.p)}</span><em>${esc(Hs.cta)}</em>${Hs.cr?`<small>${esc(Hs.cr)}</small>`:''}</div></a></div>`:''}
+ <div>${workAdHTML(WORKAD)}</div>
  ${BZ.length?`<div><h2 class="edh">合作與服務</h2><div class="aisw rot" id="bzrot">${BZ.map((b,n)=>`<a class="aic${n?'':' on'}" href="#b-${esc(b.id)}"><b>${esc(b.t)}</b><p>${esc(b.sub)}</p><em>${esc(BZK[b.kind])}｜看詳細 ›</em></a>`).join('')}<div class="aidots">${BZ.map((b,n)=>`<span${n?'':' class="on"'}></span>`).join('')}</div></div></div>`:''}
  ${gl.length?`<div><h2 class="edh">政府補助截止</h2><ul>${gl.slice(0,6).map(g=>`<li><span>${esc(g.name.replace(/（.*?）/g,''))}</span><em>${esc(g.end?g.end.slice(5).replace('-','/'):'長期受理')}</em></li>`).join('')}</ul><a class="more" href="#p-grant">看全部補助 ›</a></div>`:''}
  <div id="nlpslot"></div>
  </aside></div>`;
  const n=$('#nlp');if(n)$('#nlpslot').replaceWith(n);
  H.onclick=e=>{if(e.target.closest('.cnav,.cdots,.aidots'))return;const c=e.target.closest('[data-aid]');if(c)openArticle(c.dataset.aid)};
- ['#aisw','#bzrot'].forEach(id=>{const A=$(id);if(!A)return;const S=[...A.querySelectorAll('.aic')],D=[...A.querySelectorAll('.aidots span')];if(S.length<2)return;let k=0,tm;const go=n=>{k=(n+S.length)%S.length;S.forEach((s,j)=>s.classList.toggle('on',j===k));D.forEach((d,j)=>d.classList.toggle('on',j===k))};const auto=()=>{clearInterval(tm);tm=setInterval(()=>go(k+1),5000)};D.forEach((d,j)=>d.onclick=e=>{e.preventDefault();go(j);auto()});auto()});
+ startWorkAd($('#wad'));['#aisw','#bzrot'].forEach(id=>{const A=$(id);if(!A)return;const S=[...A.querySelectorAll('.aic')],D=[...A.querySelectorAll('.aidots span')];if(S.length<2)return;let k=0,tm;const go=n=>{k=(n+S.length)%S.length;S.forEach((s,j)=>s.classList.toggle('on',j===k));D.forEach((d,j)=>d.classList.toggle('on',j===k))};const auto=()=>{clearInterval(tm);tm=setInterval(()=>go(k+1),5000)};D.forEach((d,j)=>d.onclick=e=>{e.preventDefault();go(j);auto()});auto()});
  const CR=$('#hcar');if(CR&&CR.querySelectorAll('.cslide').length>1){const S=[...CR.querySelectorAll('.cslide')],D=[...CR.querySelectorAll('.cdots span')];let k=0,tm;
   const go=n=>{k=(n+S.length)%S.length;S.forEach((s,j)=>s.classList.toggle('on',j===k));D.forEach((d,j)=>d.classList.toggle('on',j===k))};
   const auto=()=>{clearInterval(tm);tm=setInterval(()=>go(k+1),5000)};
